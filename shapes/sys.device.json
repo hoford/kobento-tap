@@ -1,0 +1,10 @@
+{"shape": "sys.device", "version": 1, "max_hz": 1,
+ "doc": "The machine itself: names, uptime, load, thermal state.",
+ "fields": {
+   "host": "string", "os": "string", "chip": "string",
+   "uptime": {"type": "int", "unit": "s"}, "uptime_text": "string",
+   "load": {"type": "float", "note": "1-minute load average"},
+   "load_text": "string",
+   "thermal": {"type": "enum", "values": ["nominal", "fair", "serious", "critical"]},
+   "thermal_text": "string"
+ }}

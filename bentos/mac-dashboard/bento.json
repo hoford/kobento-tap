@@ -1,0 +1,16 @@
+{
+  "doc": "dashboard.rc",
+  "shapes": "../../shapes",
+  "taps": "../../taps",
+  "needs": {
+    "dev":  {"shape": "sys.device@1",      "tap": "mac-device"},
+    "cpu":  {"shape": "sys.cpu@1",         "tap": "mac-cpu"},
+    "mem":  {"shape": "sys.memory@1",      "tap": "mac-memory"},
+    "batt": {"shape": "power.battery@1",   "tap": "mac-power"},
+    "disk": {"shape": "sys.disk@1",        "tap": "mac-disk"},
+    "net":  {"shape": "net.link@1",        "tap": "mac-net"},
+    "top":  {"shape": "sys.procs@1",       "tap": "mac-procs"},
+    "wx":   {"shape": "weather.current@1", "tap": "open-meteo",
+             "config": {"place": "London", "lat": 51.5072, "lon": -0.1276}}
+  }
+}

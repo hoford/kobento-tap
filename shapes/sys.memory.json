@@ -1,0 +1,6 @@
+{"shape": "sys.memory", "version": 1, "max_hz": 1,
+ "doc": "Memory in bytes. The percentage is derived in the document (an rc: word), not sent.",
+ "fields": {
+   "used": {"type": "float", "unit": "bytes"}, "total": {"type": "float", "unit": "bytes"},
+   "used_text": "string", "total_text": "string", "swap_text": "string"
+ }}

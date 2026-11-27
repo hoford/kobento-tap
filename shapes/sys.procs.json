@@ -1,0 +1,9 @@
+{"shape": "sys.procs", "version": 1, "max_hz": 1,
+ "doc": "The busiest processes. The document can switch the sort order.",
+ "fields": {"sort_text": "string"},
+ "lists": {
+   "top": {"capacity": 5, "fields": {
+     "name": "string", "cpu": {"type": "float", "unit": "pct"},
+     "cpu_text": "string", "mem_text": "string"}}
+ },
+ "actions": ["sort"]}

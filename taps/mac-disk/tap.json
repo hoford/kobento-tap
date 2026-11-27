@@ -1,0 +1,3 @@
+{"tap": "mac-disk", "version": "0.1.0", "implements": "sys.disk@1",
+ "caps": {"disk": {}},
+ "config": {"interval": {"type": "int", "default": 10000}}}

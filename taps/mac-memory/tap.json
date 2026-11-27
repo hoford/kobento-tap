@@ -1,0 +1,3 @@
+{"tap": "mac-memory", "version": "0.1.0", "implements": "sys.memory@1",
+ "caps": {"mem": {}},
+ "config": {"interval": {"type": "int", "default": 2000}}}

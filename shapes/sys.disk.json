@@ -1,0 +1,7 @@
+{"shape": "sys.disk", "version": 1, "max_hz": 0.2,
+ "doc": "The data volume.",
+ "fields": {
+   "total": {"type": "float", "unit": "bytes"}, "free": {"type": "float", "unit": "bytes"},
+   "used_pct": {"type": "float", "unit": "pct"},
+   "free_text": "string", "total_text": "string"
+ }}

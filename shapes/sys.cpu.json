@@ -1,0 +1,10 @@
+{"shape": "sys.cpu", "version": 1, "max_hz": 4,
+ "doc": "Processor load, overall and per core, with a short history for a sparkline.",
+ "fields": {
+   "load": {"type": "float", "unit": "pct"}, "load_text": "string",
+   "cores": "int"
+ },
+ "lists": {
+   "hist":  {"capacity": 30, "fields": {"v": {"type": "float", "unit": "pct"}}},
+   "core":  {"capacity": 16, "fields": {"v": {"type": "float", "unit": "pct"}}}
+ }}

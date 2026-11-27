@@ -1,0 +1,10 @@
+{"shape": "net.link", "version": 1, "max_hz": 2,
+ "doc": "The primary network link: address, throughput, Wi-Fi signal.",
+ "fields": {
+   "ip": "string", "ifname": "string",
+   "rx_rate": {"type": "float", "unit": "Bps"}, "tx_rate": {"type": "float", "unit": "Bps"},
+   "rx_text": "string", "tx_text": "string",
+   "wifi_rssi": {"type": "int", "unit": "dBm"},
+   "wifi_quality": {"type": "float", "unit": "pct"},
+   "wifi_text": "string"
+ }}

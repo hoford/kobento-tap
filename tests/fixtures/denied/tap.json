@@ -1,0 +1,1 @@
+{"tap": "denied", "version": "0.1", "implements": "test.thing@1", "caps": {}, "budget": {"fuel": 5000}}

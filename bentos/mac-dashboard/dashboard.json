@@ -1,0 +1,2361 @@
+{
+ "header": {
+  "apiLevel": 7,
+  "width": 1000,
+  "height": 640,
+  "profiles": 513,
+  "contentDescription": "Kobento Taps: Mac system dashboard"
+ },
+ "root": [
+  {
+   "global": [
+    {
+     "resources": {
+      "variables": [
+       {
+        "name": "batt._err",
+        "type": "string",
+        "value": "",
+        "export": true
+       },
+       {
+        "name": "batt.pct",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "batt.pct_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "batt.remain_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "batt.source_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "cpu._err",
+        "type": "string",
+        "value": "",
+        "export": true
+       },
+       {
+        "name": "cpu.hist.0.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.1.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.10.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.11.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.12.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.13.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.14.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.15.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.16.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.17.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.18.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.19.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.2.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.20.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.21.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.22.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.23.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.24.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.25.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.26.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.27.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.28.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.29.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.3.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.4.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.5.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.6.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.7.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.8.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.hist.9.v",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.load",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "cpu.load_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "dev._err",
+        "type": "string",
+        "value": "",
+        "export": true
+       },
+       {
+        "name": "dev.chip",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "dev.host",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "dev.load_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "dev.os",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "dev.thermal_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "dev.uptime_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "disk._err",
+        "type": "string",
+        "value": "",
+        "export": true
+       },
+       {
+        "name": "disk.free_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "disk.total_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "disk.used_pct",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "mem._err",
+        "type": "string",
+        "value": "",
+        "export": true
+       },
+       {
+        "name": "mem.swap_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "mem.total",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "mem.total_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "mem.used",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "mem.used_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "net._err",
+        "type": "string",
+        "value": "",
+        "export": true
+       },
+       {
+        "name": "net.ifname",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "net.ip",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "net.rx_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "net.tx_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "net.wifi_quality",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "net.wifi_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "top._err",
+        "type": "string",
+        "value": "",
+        "export": true
+       },
+       {
+        "name": "top.sort_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "top.top.0.cpu_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "top.top.0.mem_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "top.top.0.name",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "top.top.1.cpu_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "top.top.1.mem_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "top.top.1.name",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "top.top.2.cpu_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "top.top.2.mem_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "top.top.2.name",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "top.top.3.cpu_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "top.top.3.mem_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "top.top.3.name",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "top.top.4.cpu_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "top.top.4.mem_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "top.top.4.name",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "wx._err",
+        "type": "string",
+        "value": "",
+        "export": true
+       },
+       {
+        "name": "wx.condition_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "wx.hi_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "wx.lo_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "wx.place",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "wx.temp_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "wx.updated_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       },
+       {
+        "name": "wx.wind_text",
+        "type": "string",
+        "value": "…",
+        "export": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "column": {
+    "modifiers": [
+     "fillMaxSize",
+     {
+      "background": "#FF0E1116"
+     },
+     {
+      "padding": 16
+     },
+     {
+      "spacedBy": 12
+     }
+    ],
+    "children": [
+     {
+      "row": {
+       "modifiers": [],
+       "verticalAlignment": "center",
+       "children": [
+        {
+         "text": {
+          "text": "Kobento Taps",
+          "fontSize": 20,
+          "color": "#FFE8ECF1",
+          "fontWeight": 700,
+          "modifiers": [
+           {
+            "weight": 1
+           }
+          ]
+         }
+        },
+        {
+         "text": {
+          "text": "RemoteCompose document · values from TapForth Taps over named variables",
+          "fontSize": 12,
+          "color": "#FF5A6475"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "row": {
+       "modifiers": [
+        "fillMaxWidth",
+        {
+         "height": 196
+        }
+       ],
+       "verticalAlignment": "top",
+       "children": [
+        {
+         "column": {
+          "modifiers": [
+           {
+            "weight": 1
+           },
+           "fillMaxHeight",
+           {
+            "clip": 14
+           },
+           {
+            "background": "#FF171C24"
+           },
+           {
+            "padding": 16
+           },
+           {
+            "spacedBy": 6
+           }
+          ],
+          "children": [
+           {
+            "row": {
+             "modifiers": [],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "PROCESSOR",
+                "fontSize": 12,
+                "color": "#FF4FC3F7",
+                "fontWeight": 700,
+                "modifiers": [
+                 {
+                  "weight": 1
+                 }
+                ]
+               }
+              },
+              {
+               "text": {
+                "text": "@cpu._err",
+                "fontSize": 11,
+                "color": "#FFFF5252"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "row": {
+             "modifiers": [
+              {
+               "spacedBy": 14
+              }
+             ],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "canvas": {
+                "modifiers": [
+                 {
+                  "width": 92
+                 },
+                 {
+                  "height": 92
+                 }
+                ],
+                "commands": [
+                 {
+                  "paint": {
+                   "ops": [
+                    {
+                     "color": "#FF262D38"
+                    },
+                    {
+                     "style": "stroke"
+                    },
+                    {
+                     "strokeWidth": 10
+                    },
+                    {
+                     "strokeCap": "round"
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "drawArc": {
+                   "left": 6,
+                   "top": 6,
+                   "right": 86,
+                   "bottom": 86,
+                   "startAngle": 135,
+                   "sweepAngle": 270
+                  }
+                 },
+                 {
+                  "paint": {
+                   "ops": [
+                    {
+                     "color": "#FF4FC3F7"
+                    },
+                    {
+                     "style": "stroke"
+                    },
+                    {
+                     "strokeWidth": 10
+                    },
+                    {
+                     "strokeCap": "round"
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "drawArc": {
+                   "left": 6,
+                   "top": 6,
+                   "right": 86,
+                   "bottom": 86,
+                   "startAngle": 135,
+                   "sweepAngle": "((min(max(@cpu.load, 0.0), 100.0) / 100.0) * 270.0)"
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "column": {
+                "modifiers": [],
+                "children": [
+                 {
+                  "text": {
+                   "text": "@cpu.load_text",
+                   "fontSize": 40,
+                   "color": "#FFE8ECF1",
+                   "fontWeight": 700
+                  }
+                 },
+                 {
+                  "text": {
+                   "text": "busy, all cores",
+                   "fontSize": 12,
+                   "color": "#FF8B95A5"
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "text": {
+             "text": "last 30 s",
+             "fontSize": 11,
+             "color": "#FF5A6475"
+            }
+           },
+           {
+            "canvas": {
+             "modifiers": [
+              "fillMaxWidth",
+              {
+               "height": 46
+              }
+             ],
+             "commands": [
+              {
+               "paint": {
+                "ops": [
+                 {
+                  "color": "#FF4FC3F7"
+                 },
+                 {
+                  "style": "fill"
+                 }
+                ]
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 0 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.0.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 1 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 1 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.1.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 2 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 2 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.2.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 3 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 3 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.3.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 4 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 4 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.4.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 5 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 5 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.5.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 6 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 6 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.6.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 7 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 7 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.7.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 8 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 8 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.8.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 9 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 9 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.9.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 10 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 10 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.10.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 11 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 11 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.11.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 12 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 12 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.12.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 13 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 13 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.13.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 14 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 14 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.14.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 15 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 15 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.15.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 16 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 16 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.16.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 17 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 17 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.17.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 18 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 18 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.18.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 19 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 19 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.19.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 20 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 20 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.20.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 21 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 21 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.21.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 22 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 22 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.22.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 23 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 23 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.23.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 24 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 24 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.24.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 25 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 25 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.25.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 26 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 26 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.26.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 27 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 27 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.27.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 28 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 28 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.28.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 29 / 30 - 2",
+                "bottom": 46
+               }
+              },
+              {
+               "drawRect": {
+                "left": "componentWidth() * 29 / 30",
+                "top": "46 - max((46.0 * (min(max(@cpu.hist.29.v, 0.0), 100.0) / 100.0)), 2.0)",
+                "right": "componentWidth() * 30 / 30 - 2",
+                "bottom": 46
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "spacer": {
+          "modifiers": [
+           {
+            "width": 12
+           }
+          ]
+         }
+        },
+        {
+         "column": {
+          "modifiers": [
+           {
+            "weight": 1
+           },
+           "fillMaxHeight",
+           {
+            "clip": 14
+           },
+           {
+            "background": "#FF171C24"
+           },
+           {
+            "padding": 16
+           },
+           {
+            "spacedBy": 6
+           }
+          ],
+          "children": [
+           {
+            "row": {
+             "modifiers": [],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "MEMORY",
+                "fontSize": 12,
+                "color": "#FFB388FF",
+                "fontWeight": 700,
+                "modifiers": [
+                 {
+                  "weight": 1
+                 }
+                ]
+               }
+              },
+              {
+               "text": {
+                "text": "@mem._err",
+                "fontSize": 11,
+                "color": "#FFFF5252"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "text": {
+             "text": "@mem.used_text",
+             "fontSize": 32,
+             "color": "#FFE8ECF1",
+             "fontWeight": 700
+            }
+           },
+           {
+            "row": {
+             "modifiers": [],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "of ",
+                "fontSize": 13,
+                "color": "#FF8B95A5"
+               }
+              },
+              {
+               "text": {
+                "text": "@mem.total_text",
+                "fontSize": 13,
+                "color": "#FF8B95A5"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "canvas": {
+             "modifiers": [
+              "fillMaxWidth",
+              {
+               "height": 8
+              }
+             ],
+             "commands": [
+              {
+               "paint": {
+                "ops": [
+                 {
+                  "color": "#FF262D38"
+                 },
+                 {
+                  "style": "fill"
+                 }
+                ]
+               }
+              },
+              {
+               "drawRoundRect": {
+                "left": 0,
+                "top": 0,
+                "right": "componentWidth()",
+                "bottom": 8,
+                "rx": 4.0,
+                "ry": 4.0
+               }
+              },
+              {
+               "paint": {
+                "ops": [
+                 {
+                  "color": "#FFB388FF"
+                 },
+                 {
+                  "style": "fill"
+                 }
+                ]
+               }
+              },
+              {
+               "drawRoundRect": {
+                "left": 0,
+                "top": 0,
+                "right": "(componentWidth() * (min(max(((@mem.used / @mem.total) * 100.0), 0.0), 100.0) / 100.0))",
+                "bottom": 8,
+                "rx": 4.0,
+                "ry": 4.0
+               }
+              }
+             ]
+            }
+           },
+           {
+            "text": {
+             "text": "@mem.swap_text",
+             "fontSize": 12,
+             "color": "#FF5A6475"
+            }
+           },
+           {
+            "text": {
+             "text": "% is derived in the player: rc: pct-of",
+             "fontSize": 10,
+             "color": "#FF5A6475"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "spacer": {
+          "modifiers": [
+           {
+            "width": 12
+           }
+          ]
+         }
+        },
+        {
+         "column": {
+          "modifiers": [
+           {
+            "weight": 1
+           },
+           "fillMaxHeight",
+           {
+            "clip": 14
+           },
+           {
+            "background": "#FF171C24"
+           },
+           {
+            "padding": 16
+           },
+           {
+            "spacedBy": 6
+           }
+          ],
+          "children": [
+           {
+            "row": {
+             "modifiers": [],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "POWER",
+                "fontSize": 12,
+                "color": "#FF69F0AE",
+                "fontWeight": 700,
+                "modifiers": [
+                 {
+                  "weight": 1
+                 }
+                ]
+               }
+              },
+              {
+               "text": {
+                "text": "@batt._err",
+                "fontSize": 11,
+                "color": "#FFFF5252"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "row": {
+             "modifiers": [
+              {
+               "spacedBy": 14
+              }
+             ],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "canvas": {
+                "modifiers": [
+                 {
+                  "width": 96
+                 },
+                 {
+                  "height": 40
+                 }
+                ],
+                "commands": [
+                 {
+                  "paint": {
+                   "ops": [
+                    {
+                     "color": "#FF8B95A5"
+                    },
+                    {
+                     "style": "stroke"
+                    },
+                    {
+                     "strokeWidth": 2
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "drawRoundRect": {
+                   "left": 1,
+                   "top": 1,
+                   "right": 86,
+                   "bottom": 38,
+                   "rx": 7,
+                   "ry": 7
+                  }
+                 },
+                 {
+                  "paint": {
+                   "ops": [
+                    {
+                     "color": "#FF8B95A5"
+                    },
+                    {
+                     "style": "fill"
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "drawRoundRect": {
+                   "left": 89,
+                   "top": 12,
+                   "right": 94,
+                   "bottom": 27,
+                   "rx": 2,
+                   "ry": 2
+                  }
+                 },
+                 {
+                  "paint": {
+                   "ops": [
+                    {
+                     "color": "#FF69F0AE"
+                    },
+                    {
+                     "style": "fill"
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "drawRoundRect": {
+                   "left": 5,
+                   "top": 5,
+                   "right": "5 + (78.0 * (min(max(@batt.pct, 0.0), 100.0) / 100.0))",
+                   "bottom": 34,
+                   "rx": 4,
+                   "ry": 4
+                  }
+                 }
+                ]
+               }
+              },
+              {
+               "text": {
+                "text": "@batt.pct_text",
+                "fontSize": 32,
+                "color": "#FFE8ECF1",
+                "fontWeight": 700
+               }
+              }
+             ]
+            }
+           },
+           {
+            "text": {
+             "text": "@batt.source_text",
+             "fontSize": 14,
+             "color": "#FF8B95A5"
+            }
+           },
+           {
+            "text": {
+             "text": "@batt.remain_text",
+             "fontSize": 12,
+             "color": "#FF5A6475"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "row": {
+       "modifiers": [
+        "fillMaxWidth",
+        {
+         "height": 176
+        }
+       ],
+       "verticalAlignment": "top",
+       "children": [
+        {
+         "column": {
+          "modifiers": [
+           {
+            "weight": 1
+           },
+           "fillMaxHeight",
+           {
+            "clip": 14
+           },
+           {
+            "background": "#FF171C24"
+           },
+           {
+            "padding": 16
+           },
+           {
+            "spacedBy": 6
+           }
+          ],
+          "children": [
+           {
+            "row": {
+             "modifiers": [],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "THIS MAC",
+                "fontSize": 12,
+                "color": "#FF90A4AE",
+                "fontWeight": 700,
+                "modifiers": [
+                 {
+                  "weight": 1
+                 }
+                ]
+               }
+              },
+              {
+               "text": {
+                "text": "@dev._err",
+                "fontSize": 11,
+                "color": "#FFFF5252"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "text": {
+             "text": "@dev.host",
+             "fontSize": 22,
+             "color": "#FFE8ECF1",
+             "fontWeight": 700,
+             "maxLines": 1,
+             "overflow": "ellipsis"
+            }
+           },
+           {
+            "text": {
+             "text": "@dev.chip",
+             "fontSize": 13,
+             "color": "#FF8B95A5"
+            }
+           },
+           {
+            "text": {
+             "text": "@dev.os",
+             "fontSize": 13,
+             "color": "#FF8B95A5"
+            }
+           },
+           {
+            "row": {
+             "modifiers": [],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "up ",
+                "fontSize": 12,
+                "color": "#FF5A6475"
+               }
+              },
+              {
+               "text": {
+                "text": "@dev.uptime_text",
+                "fontSize": 12,
+                "color": "#FFE8ECF1"
+               }
+              },
+              {
+               "text": {
+                "text": "   load ",
+                "fontSize": 12,
+                "color": "#FF5A6475"
+               }
+              },
+              {
+               "text": {
+                "text": "@dev.load_text",
+                "fontSize": 12,
+                "color": "#FFE8ECF1"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "row": {
+             "modifiers": [],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "thermal ",
+                "fontSize": 12,
+                "color": "#FF5A6475"
+               }
+              },
+              {
+               "text": {
+                "text": "@dev.thermal_text",
+                "fontSize": 12,
+                "color": "#FFE8ECF1"
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "spacer": {
+          "modifiers": [
+           {
+            "width": 12
+           }
+          ]
+         }
+        },
+        {
+         "column": {
+          "modifiers": [
+           {
+            "weight": 1
+           },
+           "fillMaxHeight",
+           {
+            "clip": 14
+           },
+           {
+            "background": "#FF171C24"
+           },
+           {
+            "padding": 16
+           },
+           {
+            "spacedBy": 6
+           }
+          ],
+          "children": [
+           {
+            "row": {
+             "modifiers": [],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "STORAGE",
+                "fontSize": 12,
+                "color": "#FFFFD54F",
+                "fontWeight": 700,
+                "modifiers": [
+                 {
+                  "weight": 1
+                 }
+                ]
+               }
+              },
+              {
+               "text": {
+                "text": "@disk._err",
+                "fontSize": 11,
+                "color": "#FFFF5252"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "text": {
+             "text": "@disk.free_text",
+             "fontSize": 26,
+             "color": "#FFE8ECF1",
+             "fontWeight": 700
+            }
+           },
+           {
+            "text": {
+             "text": "@disk.total_text",
+             "fontSize": 13,
+             "color": "#FF8B95A5"
+            }
+           },
+           {
+            "canvas": {
+             "modifiers": [
+              "fillMaxWidth",
+              {
+               "height": 8
+              }
+             ],
+             "commands": [
+              {
+               "paint": {
+                "ops": [
+                 {
+                  "color": "#FF262D38"
+                 },
+                 {
+                  "style": "fill"
+                 }
+                ]
+               }
+              },
+              {
+               "drawRoundRect": {
+                "left": 0,
+                "top": 0,
+                "right": "componentWidth()",
+                "bottom": 8,
+                "rx": 4.0,
+                "ry": 4.0
+               }
+              },
+              {
+               "paint": {
+                "ops": [
+                 {
+                  "color": "#FFFFD54F"
+                 },
+                 {
+                  "style": "fill"
+                 }
+                ]
+               }
+              },
+              {
+               "drawRoundRect": {
+                "left": 0,
+                "top": 0,
+                "right": "(componentWidth() * (min(max(@disk.used_pct, 0.0), 100.0) / 100.0))",
+                "bottom": 8,
+                "rx": 4.0,
+                "ry": 4.0
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "spacer": {
+          "modifiers": [
+           {
+            "width": 12
+           }
+          ]
+         }
+        },
+        {
+         "column": {
+          "modifiers": [
+           {
+            "weight": 1
+           },
+           "fillMaxHeight",
+           {
+            "clip": 14
+           },
+           {
+            "background": "#FF171C24"
+           },
+           {
+            "padding": 16
+           },
+           {
+            "spacedBy": 6
+           }
+          ],
+          "children": [
+           {
+            "row": {
+             "modifiers": [],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "NETWORK",
+                "fontSize": 12,
+                "color": "#FF4DD0E1",
+                "fontWeight": 700,
+                "modifiers": [
+                 {
+                  "weight": 1
+                 }
+                ]
+               }
+              },
+              {
+               "text": {
+                "text": "@net._err",
+                "fontSize": 11,
+                "color": "#FFFF5252"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "row": {
+             "modifiers": [
+              {
+               "spacedBy": 8
+              }
+             ],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "↓",
+                "fontSize": 22,
+                "color": "#FF4DD0E1",
+                "fontWeight": 700
+               }
+              },
+              {
+               "text": {
+                "text": "@net.rx_text",
+                "fontSize": 22,
+                "color": "#FFE8ECF1",
+                "fontWeight": 700
+               }
+              }
+             ]
+            }
+           },
+           {
+            "row": {
+             "modifiers": [
+              {
+               "spacedBy": 8
+              }
+             ],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "↑",
+                "fontSize": 22,
+                "color": "#FF4DD0E1",
+                "fontWeight": 700
+               }
+              },
+              {
+               "text": {
+                "text": "@net.tx_text",
+                "fontSize": 22,
+                "color": "#FFE8ECF1",
+                "fontWeight": 700
+               }
+              }
+             ]
+            }
+           },
+           {
+            "text": {
+             "text": "@net.wifi_text",
+             "fontSize": 12,
+             "color": "#FF8B95A5"
+            }
+           },
+           {
+            "canvas": {
+             "modifiers": [
+              "fillMaxWidth",
+              {
+               "height": 6
+              }
+             ],
+             "commands": [
+              {
+               "paint": {
+                "ops": [
+                 {
+                  "color": "#FF262D38"
+                 },
+                 {
+                  "style": "fill"
+                 }
+                ]
+               }
+              },
+              {
+               "drawRoundRect": {
+                "left": 0,
+                "top": 0,
+                "right": "componentWidth()",
+                "bottom": 6,
+                "rx": 3.0,
+                "ry": 3.0
+               }
+              },
+              {
+               "paint": {
+                "ops": [
+                 {
+                  "color": "#FF4DD0E1"
+                 },
+                 {
+                  "style": "fill"
+                 }
+                ]
+               }
+              },
+              {
+               "drawRoundRect": {
+                "left": 0,
+                "top": 0,
+                "right": "(componentWidth() * (min(max(@net.wifi_quality, 0.0), 100.0) / 100.0))",
+                "bottom": 6,
+                "rx": 3.0,
+                "ry": 3.0
+               }
+              }
+             ]
+            }
+           },
+           {
+            "row": {
+             "modifiers": [],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "@net.ifname",
+                "fontSize": 12,
+                "color": "#FF5A6475"
+               }
+              },
+              {
+               "text": {
+                "text": "  ",
+                "fontSize": 12,
+                "color": "#FFE8ECF1"
+               }
+              },
+              {
+               "text": {
+                "text": "@net.ip",
+                "fontSize": 12,
+                "color": "#FF5A6475"
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     {
+      "row": {
+       "modifiers": [
+        "fillMaxWidth",
+        {
+         "weight": 1
+        }
+       ],
+       "verticalAlignment": "top",
+       "children": [
+        {
+         "column": {
+          "modifiers": [
+           {
+            "weight": 1.6
+           },
+           "fillMaxHeight",
+           {
+            "clip": 14
+           },
+           {
+            "background": "#FF171C24"
+           },
+           {
+            "padding": 16
+           },
+           {
+            "spacedBy": 6
+           }
+          ],
+          "children": [
+           {
+            "row": {
+             "modifiers": [],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "PROCESSES",
+                "fontSize": 12,
+                "color": "#FFFF8A65",
+                "fontWeight": 700,
+                "modifiers": [
+                 {
+                  "weight": 1
+                 }
+                ]
+               }
+              },
+              {
+               "text": {
+                "text": "@top._err",
+                "fontSize": 11,
+                "color": "#FFFF5252"
+               }
+              },
+              {
+               "box": {
+                "modifiers": [
+                 {
+                  "clip": 8
+                 },
+                 {
+                  "background": "#FF262D38"
+                 },
+                 {
+                  "padding": [
+                   10,
+                   4,
+                   10,
+                   4
+                  ]
+                 },
+                 {
+                  "onClick": [
+                   {
+                    "type": "hostAction",
+                    "actionId": 0,
+                    "metadata": "tap://top/sort"
+                   }
+                  ]
+                 }
+                ],
+                "children": [
+                 {
+                  "row": {
+                   "modifiers": [],
+                   "verticalAlignment": "center",
+                   "children": [
+                    {
+                     "text": {
+                      "text": "@top.sort_text",
+                      "fontSize": 12,
+                      "color": "#FFE8ECF1"
+                     }
+                    },
+                    {
+                     "text": {
+                      "text": "  ⇅",
+                      "fontSize": 12,
+                      "color": "#FFFF8A65"
+                     }
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "row": {
+             "modifiers": [],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "@top.top.0.name",
+                "fontSize": 13,
+                "color": "#FFE8ECF1",
+                "modifiers": [
+                 {
+                  "weight": 1
+                 }
+                ],
+                "maxLines": 1,
+                "overflow": "ellipsis"
+               }
+              },
+              {
+               "text": {
+                "text": "@top.top.0.cpu_text",
+                "fontSize": 13,
+                "color": "#FFFF8A65",
+                "modifiers": [
+                 {
+                  "width": 64
+                 }
+                ],
+                "textAlign": "right"
+               }
+              },
+              {
+               "text": {
+                "text": "@top.top.0.mem_text",
+                "fontSize": 13,
+                "color": "#FF8B95A5",
+                "modifiers": [
+                 {
+                  "width": 76
+                 }
+                ],
+                "textAlign": "right"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "row": {
+             "modifiers": [],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "@top.top.1.name",
+                "fontSize": 13,
+                "color": "#FFE8ECF1",
+                "modifiers": [
+                 {
+                  "weight": 1
+                 }
+                ],
+                "maxLines": 1,
+                "overflow": "ellipsis"
+               }
+              },
+              {
+               "text": {
+                "text": "@top.top.1.cpu_text",
+                "fontSize": 13,
+                "color": "#FFFF8A65",
+                "modifiers": [
+                 {
+                  "width": 64
+                 }
+                ],
+                "textAlign": "right"
+               }
+              },
+              {
+               "text": {
+                "text": "@top.top.1.mem_text",
+                "fontSize": 13,
+                "color": "#FF8B95A5",
+                "modifiers": [
+                 {
+                  "width": 76
+                 }
+                ],
+                "textAlign": "right"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "row": {
+             "modifiers": [],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "@top.top.2.name",
+                "fontSize": 13,
+                "color": "#FFE8ECF1",
+                "modifiers": [
+                 {
+                  "weight": 1
+                 }
+                ],
+                "maxLines": 1,
+                "overflow": "ellipsis"
+               }
+              },
+              {
+               "text": {
+                "text": "@top.top.2.cpu_text",
+                "fontSize": 13,
+                "color": "#FFFF8A65",
+                "modifiers": [
+                 {
+                  "width": 64
+                 }
+                ],
+                "textAlign": "right"
+               }
+              },
+              {
+               "text": {
+                "text": "@top.top.2.mem_text",
+                "fontSize": 13,
+                "color": "#FF8B95A5",
+                "modifiers": [
+                 {
+                  "width": 76
+                 }
+                ],
+                "textAlign": "right"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "row": {
+             "modifiers": [],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "@top.top.3.name",
+                "fontSize": 13,
+                "color": "#FFE8ECF1",
+                "modifiers": [
+                 {
+                  "weight": 1
+                 }
+                ],
+                "maxLines": 1,
+                "overflow": "ellipsis"
+               }
+              },
+              {
+               "text": {
+                "text": "@top.top.3.cpu_text",
+                "fontSize": 13,
+                "color": "#FFFF8A65",
+                "modifiers": [
+                 {
+                  "width": 64
+                 }
+                ],
+                "textAlign": "right"
+               }
+              },
+              {
+               "text": {
+                "text": "@top.top.3.mem_text",
+                "fontSize": 13,
+                "color": "#FF8B95A5",
+                "modifiers": [
+                 {
+                  "width": 76
+                 }
+                ],
+                "textAlign": "right"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "row": {
+             "modifiers": [],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "@top.top.4.name",
+                "fontSize": 13,
+                "color": "#FFE8ECF1",
+                "modifiers": [
+                 {
+                  "weight": 1
+                 }
+                ],
+                "maxLines": 1,
+                "overflow": "ellipsis"
+               }
+              },
+              {
+               "text": {
+                "text": "@top.top.4.cpu_text",
+                "fontSize": 13,
+                "color": "#FFFF8A65",
+                "modifiers": [
+                 {
+                  "width": 64
+                 }
+                ],
+                "textAlign": "right"
+               }
+              },
+              {
+               "text": {
+                "text": "@top.top.4.mem_text",
+                "fontSize": 13,
+                "color": "#FF8B95A5",
+                "modifiers": [
+                 {
+                  "width": 76
+                 }
+                ],
+                "textAlign": "right"
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "spacer": {
+          "modifiers": [
+           {
+            "width": 12
+           }
+          ]
+         }
+        },
+        {
+         "column": {
+          "modifiers": [
+           {
+            "weight": 1
+           },
+           "fillMaxHeight",
+           {
+            "clip": 14
+           },
+           {
+            "background": "#FF171C24"
+           },
+           {
+            "padding": 16
+           },
+           {
+            "spacedBy": 6
+           }
+          ],
+          "children": [
+           {
+            "row": {
+             "modifiers": [],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "WEATHER",
+                "fontSize": 12,
+                "color": "#FFFFF176",
+                "fontWeight": 700,
+                "modifiers": [
+                 {
+                  "weight": 1
+                 }
+                ]
+               }
+              },
+              {
+               "text": {
+                "text": "@wx._err",
+                "fontSize": 11,
+                "color": "#FFFF5252"
+               }
+              },
+              {
+               "box": {
+                "modifiers": [
+                 {
+                  "clip": 8
+                 },
+                 {
+                  "background": "#FF262D38"
+                 },
+                 {
+                  "padding": [
+                   10,
+                   4,
+                   10,
+                   4
+                  ]
+                 },
+                 {
+                  "onClick": [
+                   {
+                    "type": "hostAction",
+                    "actionId": 0,
+                    "metadata": "tap://wx/refresh"
+                   }
+                  ]
+                 }
+                ],
+                "children": [
+                 {
+                  "text": {
+                   "text": "refresh",
+                   "fontSize": 12,
+                   "color": "#FFE8ECF1"
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "text": {
+             "text": "@wx.place",
+             "fontSize": 14,
+             "color": "#FF8B95A5"
+            }
+           },
+           {
+            "row": {
+             "modifiers": [
+              {
+               "spacedBy": 14
+              }
+             ],
+             "verticalAlignment": "center",
+             "children": [
+              {
+               "text": {
+                "text": "@wx.temp_text",
+                "fontSize": 44,
+                "color": "#FFE8ECF1",
+                "fontWeight": 700
+               }
+              },
+              {
+               "column": {
+                "modifiers": [],
+                "children": [
+                 {
+                  "text": {
+                   "text": "@wx.condition_text",
+                   "fontSize": 16,
+                   "color": "#FFE8ECF1"
+                  }
+                 },
+                 {
+                  "row": {
+                   "modifiers": [],
+                   "verticalAlignment": "center",
+                   "children": [
+                    {
+                     "text": {
+                      "text": "@wx.hi_text",
+                      "fontSize": 12,
+                      "color": "#FF8B95A5"
+                     }
+                    },
+                    {
+                     "text": {
+                      "text": "  ",
+                      "fontSize": 12,
+                      "color": "#FFE8ECF1"
+                     }
+                    },
+                    {
+                     "text": {
+                      "text": "@wx.lo_text",
+                      "fontSize": 12,
+                      "color": "#FF8B95A5"
+                     }
+                    }
+                   ]
+                  }
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           },
+           {
+            "text": {
+             "text": "@wx.wind_text",
+             "fontSize": 12,
+             "color": "#FF8B95A5"
+            }
+           },
+           {
+            "text": {
+             "text": "@wx.updated_text",
+             "fontSize": 11,
+             "color": "#FF5A6475"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

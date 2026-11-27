@@ -1,0 +1,11 @@
+{"shape": "weather.current", "version": 1, "max_hz": 0.1,
+ "doc": "Current conditions. Numbers are canonical units (degC, km/h); *_text follow the user's units.",
+ "fields": {
+   "place": "string",
+   "temp": {"type": "float", "unit": "degC"}, "temp_text": "string",
+   "condition": {"type": "enum", "values": ["clear", "cloudy", "fog", "drizzle", "rain", "snow", "storm"]},
+   "condition_text": "string",
+   "hi_text": "string", "lo_text": "string", "wind_text": "string",
+   "updated_text": "string"
+ },
+ "actions": ["refresh"]}

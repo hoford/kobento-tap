@@ -1,0 +1,4 @@
+{"tap": "mac-cpu", "version": "0.1.0", "implements": "sys.cpu@1",
+ "caps": {"cpu": {}},
+ "config": {"interval": {"type": "int", "default": 1000}},
+ "budget": {"fuel": 20000}}

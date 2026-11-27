@@ -1,0 +1,7 @@
+{"shape": "power.battery", "version": 1, "max_hz": 0.5,
+ "doc": "Battery and power source. pct is -1 on a machine with no battery.",
+ "fields": {
+   "pct": {"type": "int", "unit": "pct"}, "pct_text": "string",
+   "charging": "bool", "on_ac": "bool",
+   "source_text": "string", "remain_text": "string"
+ }}

@@ -1,0 +1,4 @@
+{"shape": "test.thing", "version": 1,
+ "fields": {"value": {"type": "float"}, "label": {"type": "string"}},
+ "lists": {"items": {"capacity": 3, "fields": {"v": {"type": "float"}}}},
+ "actions": ["bump", "same"]}

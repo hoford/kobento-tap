@@ -1,0 +1,3 @@
+{"tap": "mac-power", "version": "0.1.0", "implements": "power.battery@1",
+ "caps": {"power": {}},
+ "config": {"interval": {"type": "int", "default": 5000}}}
