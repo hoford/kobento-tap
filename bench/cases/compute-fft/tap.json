@@ -1,0 +1,15 @@
+{
+ "tap": "compute-fft",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "doc": "a 1024-point FFT, 200 times: compute.fft in native code",
+ "caps": {
+  "compute.fft": {},
+  "compute.vec": {}
+ },
+ "limits": {
+  "fuel": 5000000,
+  "fuelPerSec": 20000000,
+  "data": 16384
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "tap": "host-strings",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "doc": "n>str, s+ and s-len, 100 a callback for 100 callbacks: string handles",
+ "caps": {}
+}

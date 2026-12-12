@@ -1,0 +1,7 @@
+{
+ "tap": "host-timers",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "doc": "16 timers every 10 ms for 2 s: per-callback overhead (3200 callbacks)",
+ "caps": {}
+}

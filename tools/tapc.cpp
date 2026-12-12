@@ -7,6 +7,7 @@
 //   tapc syscalls                                   the syscall table (name, capability, effect)
 //   tapc limits                                     the Tap Limits: default and host ceiling
 //   tapc conform [--bless|--print] <case-dir>...    run conformance cases (docs/PARITY.md)
+//   tapc bench [--warmup N] [--reps N] <case-dir>... time benchmark cases (bench/README.md)
 #include "host/conform.h"
 #include "host/tap_host.h"
 #include "vm/tapforth.h"
@@ -35,8 +36,64 @@ static int usage() {
                  "       tapc lower  <file.fs> <word> [input=expr ...]\n"
                  "       tapc syscalls\n"
                  "       tapc limits\n"
-                 "       tapc conform [--bless|--print] <case-dir>...\n");
+                 "       tapc conform [--bless|--print] <case-dir>...\n"
+                 "       tapc bench [--warmup N] [--reps N] <case-dir>...\n");
     return 2;
+}
+
+static double median(std::vector<double> v) {
+    std::sort(v.begin(), v.end());
+    size_t n = v.size();
+    return n == 0 ? 0 : n % 2 ? v[n / 2] : (v[n / 2 - 1] + v[n / 2]) / 2;
+}
+
+// The benchmark (bench/README.md). Each case runs once cold, with its trace checked against
+// expected.txt so only correct work is timed, then `warmup` untimed and `reps` timed runs, each
+// checked to execute the same number of VM instructions. The Java port prints the same line.
+static int bench(int argc, char** argv) {
+    int warmup = 5, reps = 15, failed = 0;
+    for (int i = 2; i < argc; i++) {
+        std::string a = argv[i];
+        if (a == "--warmup" && i + 1 < argc) { warmup = std::atoi(argv[++i]); continue; }
+        if (a == "--reps" && i + 1 < argc) { reps = std::max(1, std::atoi(argv[++i])); continue; }
+        std::string dir = a;
+        while (dir.size() > 1 && dir.back() == '/') dir.pop_back();
+        std::string name = dir.substr(dir.find_last_of('/') + 1);
+        std::string shared = dir.substr(0, dir.find_last_of('/')) + "/../shape.json";
+        ConformTiming cold;
+        std::string trace = runConformCase(dir, shared, &cold);
+        std::ifstream in(dir + "/expected.txt", std::ios::binary);
+        std::stringstream ss;
+        ss << in.rdbuf();
+        if (!in || ss.str() != trace) {
+            failed++;
+            std::printf("FAIL %s: the trace differs from expected.txt (tapc conform %s)\n", name.c_str(), dir.c_str());
+            continue;
+        }
+        for (int k = 0; k < warmup; k++) runConformCase(dir, shared);
+        std::vector<double> load, run;
+        bool same = true;
+        for (int k = 0; k < reps; k++) {
+            ConformTiming t;
+            runConformCase(dir, shared, &t);
+            same = same && t.executed == cold.executed;
+            load.push_back(t.loadNs);
+            run.push_back(t.scriptNs);
+        }
+        if (!same) {
+            failed++;
+            std::printf("FAIL %s: a timed run executed a different number of instructions\n", name.c_str());
+            continue;
+        }
+        double runMed = median(run);
+        std::printf("bench %s executed=%llu load_cold_us=%.1f run_cold_us=%.1f load_us=%.1f run_us=%.1f "
+                    "run_min_us=%.1f ns_per_op=%.2f\n",
+                    name.c_str(), (unsigned long long) cold.executed, cold.loadNs / 1e3, cold.scriptNs / 1e3,
+                    median(load) / 1e3, runMed / 1e3, *std::min_element(run.begin(), run.end()) / 1e3,
+                    cold.executed ? runMed / (double) cold.executed : 0.0);
+        std::fflush(stdout);
+    }
+    return failed ? 1 : 0;
 }
 
 static Tap* loadOne(TapHost& host, const std::string& dir, const std::string& shapePath) {
@@ -90,6 +147,8 @@ int main(int argc, char** argv) {
             std::printf("| `%s` | %lld | %lld |\n", n.c_str(), (long long) *d.field(n), (long long) *c.field(n));
         return 0;
     }
+
+    if (cmd == "bench" && argc >= 3) return bench(argc, argv);
 
     if (cmd == "conform" && argc >= 3) {
         bool bless = false, print = false;

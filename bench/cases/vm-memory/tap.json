@@ -1,0 +1,11 @@
+{
+ "tap": "vm-memory",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "doc": "sieve of Eratosthenes to 8000, ten times: bounds-checked c@ and c!",
+ "caps": {},
+ "limits": {
+  "fuel": 5000000,
+  "fuelPerSec": 20000000
+ }
+}

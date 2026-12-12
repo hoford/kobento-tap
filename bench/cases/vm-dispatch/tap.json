@@ -1,0 +1,11 @@
+{
+ "tap": "vm-dispatch",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "doc": "integer loop: instruction dispatch and the data stack",
+ "caps": {},
+ "limits": {
+  "fuel": 5000000,
+  "fuelPerSec": 20000000
+ }
+}

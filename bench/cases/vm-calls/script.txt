@@ -1,0 +1,2 @@
+action tap://t/go
+tick

@@ -1,0 +1,7 @@
+{
+ "tap": "load-compile",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "doc": "compiling 300 words: load time; run time is negligible",
+ "caps": {}
+}

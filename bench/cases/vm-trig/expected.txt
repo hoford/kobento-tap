@@ -1,0 +1,6 @@
+log t 1 loaded vm-trig 1 as conform.thing@1 (63 bytes code, 0 bytes data, 3 syscalls)
+load t ok code=63 fnv=b1a2f57f data=0 strings=0
+> action tap://t/go
+> tick
+log t 1 128.41893
+stats t callbacks=2 faults=0 throttled=0 logsDropped=0 executed=1100012 handles=0 heap=0

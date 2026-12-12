@@ -1,0 +1,6 @@
+log t 1 loaded compute-fft 1 as conform.thing@1 (158 bytes code, 12288 bytes data, 7 syscalls)
+load t ok code=158 fnv=bfbe200a data=12288 strings=0
+> action tap://t/go
+> tick
+log t 1 10.2641191
+stats t callbacks=2 faults=0 throttled=0 logsDropped=0 executed=14489 handles=0 heap=0

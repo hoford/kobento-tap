@@ -71,7 +71,15 @@ public final class Conform {
         return end[0] == 0 ? 0 : d;
     }
 
-    public static String runConformCase(String dir, String defaultShape) {
+    /** Where a run spent its time (C++: ConformTiming in host/conform.h). */
+    public static final class Timing {
+        public double loadNs, scriptNs;
+        public long executed;
+    }
+
+    public static String runConformCase(String dir, String defaultShape) { return runConformCase(dir, defaultShape, null); }
+
+    public static String runConformCase(String dir, String defaultShape, Timing timing) {
         StringBuilder out = new StringBuilder();
         JsonValue fx = new JsonValue();
         String fxText = slurp(dir + "/fixtures.json");
@@ -99,11 +107,15 @@ public final class Conform {
         host.onEvent = e -> out.append(e.kind).append(' ').append(e.instance).append(' ').append(e.level).append(' ')
                                .append(e.text).append('\n');
 
+        long t0 = System.nanoTime();
         loadOne(host, out, shape, dir, "t", dir);
         JsonValue also = fx.get("also");
         if (also != null && also.isArr())
             for (JsonValue a : also.a) loadOne(host, out, shape, dir, a.str("instance"), dir + "/" + a.str("dir"));
 
+        long executedAtLoad = 0;
+        for (Tap t : host.taps()) executedAtLoad += t.vm.executed;
+        long t1 = System.nanoTime();
         String script = slurp(dir + "/script.txt");
         if (script == null) script = "tick\n";
         for (String line : TapHost.getlineSplit(script, '\n')) {
@@ -162,6 +174,13 @@ public final class Conform {
             } else {
                 out.append("unknown command\n");
             }
+        }
+        if (timing != null) {
+            timing.loadNs = t1 - t0;
+            timing.scriptNs = System.nanoTime() - t1;
+            timing.executed = 0;
+            for (Tap t : host.taps()) timing.executed += t.vm.executed;
+            timing.executed -= executedAtLoad;
         }
         for (Tap t : host.taps())
             out.append("stats ").append(t.instance).append(" callbacks=").append(t.callbacks).append(" faults=")

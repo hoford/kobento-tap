@@ -38,6 +38,7 @@ import java.util.Map;
 //   tapc syscalls                                   the syscall table (name, capability, effect)
 //   tapc limits                                     the Tap Limits: default and host ceiling
 //   tapc conform [--bless|--print|--verbose] <case-dir>...   run conformance cases
+//   tapc bench [--warmup N] [--reps N] <case-dir>...         time benchmark cases (bench/README.md)
 //
 // --verbose (Java only) also prints "pass <dir>" for each passing case.
 public final class Tapc {
@@ -55,7 +56,8 @@ public final class Tapc {
             + "       tapc lower  <file.fs> <word> [input=expr ...]\n"
             + "       tapc syscalls\n"
             + "       tapc limits\n"
-            + "       tapc conform [--bless|--print] <case-dir>...\n");
+            + "       tapc conform [--bless|--print] <case-dir>...\n"
+            + "       tapc bench [--warmup N] [--reps N] <case-dir>...\n");
         return 2;
     }
 
@@ -85,6 +87,7 @@ public final class Tapc {
             return 0;
         }
 
+        if (cmd.equals("bench") && args.length >= 2) return bench(args);
         if (cmd.equals("conform") && args.length >= 2) return conform(args);
 
         if ((cmd.equals("check") || cmd.equals("build")) && args.length >= 3) {
@@ -245,6 +248,61 @@ public final class Tapc {
             out("FAIL " + dir + "\n--- expected\n" + (expected == null ? "" : expected) + "--- got\n" + trace);
         }
         if (!bless && !print) out("conformance: " + passed + " passed, " + failed + " failed\n");
+        return failed != 0 ? 1 : 0;
+    }
+
+    static double median(double[] v) {
+        double[] s = v.clone();
+        java.util.Arrays.sort(s);
+        int n = s.length;
+        return n == 0 ? 0 : n % 2 == 1 ? s[n / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+    }
+
+    // tapc bench, as tools/tapc.cpp: a cold run checked against expected.txt, `warmup` untimed
+    // runs, then `reps` timed runs that must execute the same number of VM instructions.
+    static int bench(String[] args) {
+        int warmup = 5, reps = 15, failed = 0;
+        for (int i = 1; i < args.length; i++) {
+            String a = args[i];
+            if (a.equals("--warmup") && i + 1 < args.length) { warmup = Integer.parseInt(args[++i]); continue; }
+            if (a.equals("--reps") && i + 1 < args.length) { reps = Math.max(1, Integer.parseInt(args[++i])); continue; }
+            String dir = a;
+            while (dir.length() > 1 && dir.endsWith("/")) dir = dir.substring(0, dir.length() - 1);
+            int slash = dir.lastIndexOf('/');
+            String name = dir.substring(slash + 1);
+            String shared = (slash < 0 ? dir : dir.substring(0, slash)) + "/../shape.json";
+            Conform.Timing cold = new Conform.Timing();
+            String trace = Conform.runConformCase(dir, shared, cold);
+            String expected = Bytes.readFile(dir + "/expected.txt");
+            if (expected == null || !expected.equals(trace)) {
+                failed++;
+                out("FAIL " + name + ": the trace differs from expected.txt (tapc conform " + dir + ")\n");
+                continue;
+            }
+            for (int k = 0; k < warmup; k++) Conform.runConformCase(dir, shared);
+            double[] load = new double[reps], run = new double[reps];
+            boolean same = true;
+            double runMin = Double.MAX_VALUE;
+            for (int k = 0; k < reps; k++) {
+                Conform.Timing t = new Conform.Timing();
+                Conform.runConformCase(dir, shared, t);
+                same = same && t.executed == cold.executed;
+                load[k] = t.loadNs;
+                run[k] = t.scriptNs;
+                runMin = Math.min(runMin, t.scriptNs);
+            }
+            if (!same) {
+                failed++;
+                out("FAIL " + name + ": a timed run executed a different number of instructions\n");
+                continue;
+            }
+            double runMed = median(run);
+            out(String.format(java.util.Locale.ROOT,
+                "bench %s executed=%d load_cold_us=%.1f run_cold_us=%.1f load_us=%.1f run_us=%.1f run_min_us=%.1f ns_per_op=%.2f%n",
+                name, cold.executed, cold.loadNs / 1e3, cold.scriptNs / 1e3, median(load) / 1e3, runMed / 1e3,
+                runMin / 1e3, cold.executed != 0 ? runMed / cold.executed : 0.0));
+            OUT.flush();
+        }
         return failed != 0 ? 1 : 0;
     }
 }

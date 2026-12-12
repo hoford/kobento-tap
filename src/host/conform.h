@@ -24,7 +24,16 @@
 
 namespace taphost {
 
-std::string runConformCase(const std::string& caseDir, const std::string& defaultShape);
+// Where a run spent its time, for the benchmark (bench/README.md). Loading covers reading,
+// compiling and linking every Tap of the case and running its main word; the script covers its
+// commands, so callbacks and frames. executed counts the VM instructions the script ran.
+struct ConformTiming {
+    double loadNs = 0, scriptNs = 0;
+    uint64_t executed = 0;
+};
+
+std::string runConformCase(const std::string& caseDir, const std::string& defaultShape,
+                           ConformTiming* timing = nullptr);
 
 // FNV-1a 32, for code and image hashes in traces.
 uint32_t fnv1a(const void* data, size_t n);

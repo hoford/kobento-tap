@@ -1,0 +1,27 @@
+# machine: Apple M5 Max, Darwin 25.5.0
+# java: openjdk version "26" 2026-03-17
+# warmup=10 reps=20 shared_jvm=0
+c++ bench compute-fft executed=14479 load_cold_us=197.3 run_cold_us=11421.0 load_us=53.3 run_us=11348.2 run_min_us=11315.8 ns_per_op=783.77
+c++ bench host-frames executed=9300 load_cold_us=207.5 run_cold_us=540.4 load_us=48.3 run_us=461.9 run_min_us=459.7 ns_per_op=49.67
+c++ bench host-json executed=82412 load_cold_us=190.4 run_cold_us=3486.1 load_us=58.4 run_us=3203.5 run_min_us=3191.8 ns_per_op=38.87
+c++ bench host-kv executed=110356 load_cold_us=195.7 run_cold_us=1406.3 load_us=59.7 run_us=1428.5 run_min_us=1422.5 ns_per_op=12.94
+c++ bench host-strings executed=70706 load_cold_us=161.9 run_cold_us=1015.1 load_us=46.4 run_us=977.5 run_min_us=973.6 ns_per_op=13.82
+c++ bench host-timers executed=12806 load_cold_us=144.8 run_cold_us=118.5 load_us=46.0 run_us=100.5 run_min_us=97.8 ns_per_op=7.84
+c++ bench load-compile executed=0 load_cold_us=588.5 run_cold_us=3.5 load_us=435.6 run_us=1.7 run_min_us=1.6 ns_per_op=0.00
+c++ bench vm-calls executed=1350443 load_cold_us=157.1 run_cold_us=3536.7 load_us=46.5 run_us=3533.9 run_min_us=3524.5 ns_per_op=2.62
+c++ bench vm-dispatch executed=2000008 load_cold_us=149.4 run_cold_us=5188.5 load_us=46.7 run_us=5169.0 run_min_us=5150.2 ns_per_op=2.58
+c++ bench vm-float executed=2200010 load_cold_us=163.7 run_cold_us=5903.8 load_us=46.3 run_us=5891.7 run_min_us=5850.9 ns_per_op=2.68
+c++ bench vm-memory executed=3267858 load_cold_us=192.5 run_cold_us=8574.3 load_us=52.9 run_us=8555.8 run_min_us=8547.5 ns_per_op=2.62
+c++ bench vm-trig executed=1100008 load_cold_us=150.6 run_cold_us=3111.2 load_us=45.3 run_us=3105.3 run_min_us=3080.6 ns_per_op=2.82
+java bench compute-fft executed=14479 load_cold_us=34904.9 run_cold_us=54995.6 load_us=346.4 run_us=21772.4 run_min_us=21665.3 ns_per_op=1503.72
+java bench host-frames executed=9300 load_cold_us=34303.6 run_cold_us=17025.5 load_us=277.5 run_us=977.7 run_min_us=554.2 ns_per_op=105.13
+java bench host-json executed=82412 load_cold_us=36632.8 run_cold_us=31938.9 load_us=342.6 run_us=3286.6 run_min_us=3211.2 ns_per_op=39.88
+java bench host-kv executed=110356 load_cold_us=35212.0 run_cold_us=22274.2 load_us=309.1 run_us=1451.2 run_min_us=1384.0 ns_per_op=13.15
+java bench host-strings executed=70706 load_cold_us=34889.0 run_cold_us=19888.6 load_us=272.0 run_us=1666.6 run_min_us=1595.1 ns_per_op=23.57
+java bench host-timers executed=12806 load_cold_us=34501.0 run_cold_us=4552.0 load_us=260.6 run_us=452.1 run_min_us=421.4 ns_per_op=35.30
+java bench load-compile executed=0 load_cold_us=39321.4 run_cold_us=252.8 load_us=670.2 run_us=30.7 run_min_us=23.5 ns_per_op=0.00
+java bench vm-calls executed=1350443 load_cold_us=34552.8 run_cold_us=30864.4 load_us=283.6 run_us=4114.2 run_min_us=4087.2 ns_per_op=3.05
+java bench vm-dispatch executed=2000008 load_cold_us=35765.2 run_cold_us=41541.2 load_us=257.4 run_us=6432.0 run_min_us=6402.1 ns_per_op=3.22
+java bench vm-float executed=2200010 load_cold_us=36878.8 run_cold_us=54107.0 load_us=302.9 run_us=6215.7 run_min_us=6181.8 ns_per_op=2.83
+java bench vm-memory executed=3267858 load_cold_us=35587.5 run_cold_us=52232.3 load_us=313.0 run_us=10028.3 run_min_us=9995.7 ns_per_op=3.07
+java bench vm-trig executed=1100008 load_cold_us=36345.8 run_cold_us=57695.5 load_us=290.0 run_us=6655.3 run_min_us=5654.9 ns_per_op=6.05

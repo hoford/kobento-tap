@@ -23,6 +23,7 @@ build-core/tapc conform conformance/cases/*      # C++: every case's trace must 
 conformance/run.sh                               # C++ and Java
 build/tap_rc_test .                              # a Tap driving a real RC document (rccore)
 java/test.sh && java/rc-test.sh                  # Java: unit tests + conformance; the same Tap in androidx remote-core
+bench/run.sh                                     # C++ against Java on the same work (bench/README.md)
 ```
 
 | Doc | What |

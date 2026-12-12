@@ -1,0 +1,14 @@
+{
+ "tap": "host-json",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "doc": "json-parse and four path lookups, 50 a callback for 40 callbacks: web.json",
+ "caps": {
+  "web.http": {
+   "hosts": [
+    "api.example.com"
+   ]
+  },
+  "web.json": {}
+ }
+}

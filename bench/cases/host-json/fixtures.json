@@ -1,0 +1,8 @@
+{
+ "http": {
+  "https://api.example.com/doc": {
+   "status": 200,
+   "body": "{\"name\": \"bench\", \"vals\": [1.5, 2.5, 3.5, 4.5], \"deep\": {\"a\": {\"b\": [10, 20, {\"c\": 7}]}}, \"pad\": \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\"}"
+  }
+ }
+}

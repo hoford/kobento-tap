@@ -1,0 +1,6 @@
+log t 1 loaded vm-memory 1 as conform.thing@1 (169 bytes code, 8000 bytes data, 3 syscalls)
+load t ok code=169 fnv=7aa0d098 data=8000 strings=0
+> action tap://t/go
+> tick
+log t 1 1007
+stats t callbacks=2 faults=0 throttled=0 logsDropped=0 executed=3267862 handles=0 heap=0

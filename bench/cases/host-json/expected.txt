@@ -1,0 +1,7 @@
+log t 1 loaded host-json 1 as conform.thing@1 (205 bytes code, 8 bytes data, 15 syscalls)
+load t ok code=205 fnv=f594f61a data=8 strings=4
+> run 400
+> action tap://t/stop
+> tick
+log t 1 40000
+stats t callbacks=43 faults=0 throttled=0 logsDropped=0 executed=82428 handles=1 heap=228

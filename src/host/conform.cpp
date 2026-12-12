@@ -4,6 +4,7 @@
 #include "host/tap_host.h"
 #include "host/text.h"
 
+#include <chrono>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
@@ -43,7 +44,12 @@ std::string slurp(const std::string& p, bool& ok) {
 }
 }  // namespace
 
-std::string runConformCase(const std::string& dir, const std::string& defaultShape) {
+static double nowNs() {
+    return (double) std::chrono::duration_cast<std::chrono::nanoseconds>(
+               std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+
+std::string runConformCase(const std::string& dir, const std::string& defaultShape, ConformTiming* timing) {
     std::string out;
     bool ok;
     tj::Value fx;
@@ -87,10 +93,14 @@ std::string runConformCase(const std::string& dir, const std::string& defaultSha
             }
         }
     };
+    double t0 = nowNs();
     loadOne("t", dir);
     if (const tj::Value* also = fx.get("also"); also && also->isArr())
         for (auto& a : also->a) loadOne(a.str("instance"), dir + "/" + a.str("dir"));
 
+    uint64_t executedAtLoad = 0;
+    for (auto& t : host.taps()) executedAtLoad += t->vm->executed;
+    double t1 = nowNs();
     std::string script = slurp(dir + "/script.txt", ok);
     if (!ok) script = "tick\n";
     std::istringstream lines(script);
@@ -145,6 +155,13 @@ std::string runConformCase(const std::string& dir, const std::string& defaultSha
         } else {
             out += "unknown command\n";
         }
+    }
+    if (timing) {
+        timing->loadNs = t1 - t0;
+        timing->scriptNs = nowNs() - t1;
+        timing->executed = 0;
+        for (auto& t : host.taps()) timing->executed += t->vm->executed;
+        timing->executed -= executedAtLoad;
     }
     for (auto& t : host.taps())
         out += "stats " + t->instance + " callbacks=" + std::to_string(t->callbacks) + " faults=" +

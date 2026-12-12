@@ -1,0 +1,6 @@
+log t 1 loaded vm-dispatch 1 as conform.thing@1 (57 bytes code, 0 bytes data, 3 syscalls)
+load t ok code=57 fnv=26168415 data=0 strings=0
+> action tap://t/go
+> tick
+log t 1 13248000
+stats t callbacks=2 faults=0 throttled=0 logsDropped=0 executed=2000012 handles=0 heap=0

@@ -1,0 +1,7 @@
+{
+ "tap": "host-frames",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "doc": "a frame of 2 fields and 8 list rows every 10 ms, 100 frames: the commit path",
+ "caps": {}
+}
