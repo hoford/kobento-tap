@@ -1,0 +1,16 @@
+{
+ "tap": "caps-legacy",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "net.http": {
+   "hosts": [
+    "api.example.com"
+   ]
+  },
+  "json": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

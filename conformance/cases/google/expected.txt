@@ -1,0 +1,21 @@
+log t 1 loaded google 1 as conform.thing@1 (274 bytes code, 0 bytes data, 14 syscalls)
+log t 1 0
+log t 1 ada@example.com
+log t 1 0
+log t 1 0
+log t 1 0
+log t 1 0
+load t ok code=274 fnv=5f1d0fe6 data=0 strings=8
+> tick
+log t 1 0
+log t 1 2
+log t 1 Grace Hopper
+log t 1 0
+log t 1 0
+log t 1 hello
+log t 1 0
+log t 1 m2
+log t 1 On my way
+log t 1 0
+log t 1 Standup
+stats t callbacks=5 faults=0 throttled=0 logsDropped=0 executed=125 handles=0 heap=0

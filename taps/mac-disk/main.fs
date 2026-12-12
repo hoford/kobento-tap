@@ -1,4 +1,4 @@
-\ mac-disk: implements sys.disk@1.   caps: disk
+\ mac-disk: implements sys.disk@1.   caps: system.disk
 
 : poll ( -- )
   disk-total fdup #total f>field

@@ -1,0 +1,4 @@
+{"shape": "rc.gauge", "version": 1,
+ "doc": "The RC parity test: inputs f and g, and what the VM computes from them with the rc: words the document also evaluates.",
+ "fields": {"f": "float", "g": "float", "s": "string", "vm_sweep": "float", "vm_shape": "float", "vm_trig": "float"},
+ "actions": ["set"]}

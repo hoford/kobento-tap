@@ -1,0 +1,7 @@
+action tap://t/go
+tick
+advance 1000
+action tap://t/go
+tick
+action tap://t/stop
+tick

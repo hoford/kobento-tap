@@ -1,0 +1,11 @@
+{
+ "tap": "caps-unknown-group",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "bogus.thing": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

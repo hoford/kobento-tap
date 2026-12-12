@@ -1,0 +1,13 @@
+log t 1 loaded timer-limits 1 as conform.thing@1 (69 bytes code, 0 bytes data, 5 syscalls)
+fault t 3 fault (busy): too many timers
+t._ok=0
+t._err=busy
+t._ts=1767225600
+@commit
+load t ok code=69 fnv=bba0b96f data=0 strings=0
+> run 200
+log t 1 50
+log t 1 100
+log t 1 150
+log t 1 200
+stats t callbacks=5 faults=1 throttled=0 logsDropped=0 executed=31 handles=0 heap=0

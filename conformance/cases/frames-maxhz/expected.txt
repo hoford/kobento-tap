@@ -1,0 +1,18 @@
+log t 1 loaded frames-maxhz 1 as conform.thing@1 (63 bytes code, 4 bytes data, 6 syscalls)
+t.n=1
+t._ok=1
+t._err=
+t._ts=1767225600
+@commit
+load t ok code=63 fnv=7247295a data=4 strings=0
+> run 1000
+t.n=6
+@commit
+t.n=11
+@commit
+t.n=16
+@commit
+t.n=21
+t._ts=1767225601
+@commit
+stats t callbacks=21 faults=0 throttled=0 logsDropped=0 executed=216 handles=0 heap=0

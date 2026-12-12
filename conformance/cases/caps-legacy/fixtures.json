@@ -1,0 +1,8 @@
+{
+ "http": {
+  "https://api.example.com/x": {
+   "status": 200,
+   "body": "{\"a\": 41.6}"
+  }
+ }
+}

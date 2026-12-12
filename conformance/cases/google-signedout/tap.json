@@ -1,0 +1,11 @@
+{
+ "tap": "google-signedout",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "google.chat": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

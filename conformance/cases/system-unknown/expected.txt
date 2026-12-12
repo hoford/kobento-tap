@@ -1,0 +1,9 @@
+log t 1 loaded system-unknown 1 as conform.thing@1 (61 bytes code, 0 bytes data, 9 syscalls)
+log t 1 -1
+log t 1 -1
+log t 1 0
+log t 1 0
+log t 1 0
+load t ok code=61 fnv=bf2228db data=0 strings=0
+> tick
+stats t callbacks=1 faults=0 throttled=0 logsDropped=0 executed=22 handles=0 heap=0

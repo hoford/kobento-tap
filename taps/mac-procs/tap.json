@@ -1,4 +1,1 @@
-{"tap": "mac-procs", "version": "0.1.0", "implements": "sys.procs@1",
- "caps": {"proc": {}},
- "config": {"interval": {"type": "int", "default": 2000}},
- "budget": {"fuel": 50000}}
+{"tap": "mac-procs", "version": "0.1.0", "implements": "sys.procs@1", "caps": {"system.proc": {}}, "config": {"interval": {"type": "int", "default": 2000}}, "budget": {"fuel": 50000}}

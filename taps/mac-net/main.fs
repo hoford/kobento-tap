@@ -1,4 +1,4 @@
-\ mac-net: implements net.link@1.   caps: net.if wifi
+\ mac-net: implements net.link@1.   caps: system.net system.wifi
 \ Throughput is computed here from byte deltas and the time between samples.
 
 variable last-ms

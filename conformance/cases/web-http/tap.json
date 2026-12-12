@@ -1,0 +1,17 @@
+{
+ "tap": "web-http",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "web.http": {
+   "hosts": [
+    "api.example.com"
+   ]
+  },
+  "web.json": {}
+ },
+ "limits": {
+  "logPerSec": 10000,
+  "httpInflight": 8
+ }
+}

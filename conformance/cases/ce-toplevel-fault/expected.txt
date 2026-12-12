@@ -1,0 +1,2 @@
+load error t: main.fs: top-level code faulted: division by zero
+> tick

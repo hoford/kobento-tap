@@ -1,3 +1,6 @@
 build/
 *.tapf
 .DS_Store
+build-core/
+java/build/
+.cache/

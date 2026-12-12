@@ -1,0 +1,12 @@
+{
+ "tap": "storage-big-read",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "storage.file": {}
+ },
+ "limits": {
+  "logPerSec": 10000,
+  "strBytes": 16
+ }
+}

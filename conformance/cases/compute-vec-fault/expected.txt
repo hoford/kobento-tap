@@ -1,0 +1,9 @@
+log t 1 loaded compute-vec-fault 1 as conform.thing@1 (31 bytes code, 16 bytes data, 4 syscalls)
+fault t 3 fault (addr): array outside the data arena
+t._ok=0
+t._err=addr
+t._ts=1767225600
+@commit
+load t ok code=31 fnv=e540807b data=16 strings=0
+> tick
+stats t callbacks=1 faults=1 throttled=0 logsDropped=0 executed=5 handles=0 heap=0

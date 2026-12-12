@@ -1,0 +1,29 @@
+log t 1 loaded storage-kv 1 as conform.thing@1 (260 bytes code, 0 bytes data, 10 syscalls)
+log t 1 0
+log t 1 0
+log t 1 0
+log t 1 0
+log t 1 uno
+log t 1 -4
+log t 1 
+log t 1 -11
+log t 1 
+log t 1 -11
+log t 1 0
+log t 1 0
+log t 1 2.5
+log t 1 -7
+log t 1 0
+log t 1 3
+log t 1 0
+log t 1 f
+log t 1 0
+log t 1 k2
+log t 1 -4
+log t 1 
+log t 1 0
+log t 1 -4
+log t 1 2
+load t ok code=260 fnv=a739509b data=0 strings=9
+> tick
+stats t callbacks=1 faults=0 throttled=0 logsDropped=0 executed=119 handles=0 heap=0

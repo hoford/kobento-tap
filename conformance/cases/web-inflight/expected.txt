@@ -1,0 +1,9 @@
+log t 1 loaded web-inflight 1 as conform.thing@1 (74 bytes code, 0 bytes data, 5 syscalls)
+log t 1 0
+log t 1 -8
+load t ok code=74 fnv=f39998d2 data=0 strings=3
+> tick
+log t 1 got
+log t 1 -6
+> tick
+stats t callbacks=2 faults=0 throttled=0 logsDropped=0 executed=37 handles=0 heap=0

@@ -1,0 +1,12 @@
+{
+ "tap": "storage-doc",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "storage.doc": {},
+  "storage.kv": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "tap": "caps-group-missing",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "system.wifi": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

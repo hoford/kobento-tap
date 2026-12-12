@@ -1,0 +1,19 @@
+log t 1 loaded visible-error 1 as conform.thing@1 (87 bytes code, 0 bytes data, 6 syscalls)
+load t ok code=87 fnv=af430d5f data=0 strings=2
+> visible 0
+log t 1 visible
+log t 1 0
+> visible 0
+> visible 1
+log t 1 visible
+log t 1 -1
+> action tap://t/go
+> tick
+fault t 3 fault (div0): division by zero
+t._ok=0
+t._err=div0
+t._ts=1767225600
+@commit
+log t 1 on-error
+log t 1 -24
+stats t callbacks=5 faults=1 throttled=0 logsDropped=0 executed=38 handles=0 heap=0

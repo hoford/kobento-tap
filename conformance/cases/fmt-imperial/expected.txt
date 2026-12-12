@@ -1,0 +1,7 @@
+log t 1 loaded fmt-imperial 1 as conform.thing@1 (87 bytes code, 0 bytes data, 4 syscalls)
+log t 1 68 °F
+log t 1 62 mph
+log t 1 -40°
+load t ok code=87 fnv=c64eaa7b data=0 strings=0
+> tick
+stats t callbacks=1 faults=0 throttled=0 logsDropped=0 executed=25 handles=0 heap=0

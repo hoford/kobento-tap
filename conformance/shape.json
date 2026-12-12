@@ -1,0 +1,5 @@
+{"shape": "conform.thing", "version": 1,
+ "doc": "The Shape every conformance case binds to, unless the case has its own shape.json.",
+ "fields": {"f": {"type": "float"}, "n": {"type": "int"}, "s": {"type": "string"}, "out": {"type": "string"}},
+ "lists": {"items": {"capacity": 8, "fields": {"v": {"type": "float"}, "t": {"type": "string"}}}},
+ "actions": ["go", "stop", "a", "b"]}

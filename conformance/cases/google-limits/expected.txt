@@ -1,0 +1,14 @@
+log t 1 loaded google-limits 1 as conform.thing@1 (54 bytes code, 0 bytes data, 4 syscalls)
+log t 1 0
+log t 1 0
+log t 1 0
+log t 2 google: googlePerMin reached
+log t 1 -8
+log t 2 google: googlePerMin reached
+log t 1 -8
+load t ok code=54 fnv=0036a16a data=0 strings=0
+> tick
+log t 1 0
+log t 1 0
+log t 1 0
+stats t callbacks=4 faults=0 throttled=0 logsDropped=0 executed=49 handles=0 heap=0

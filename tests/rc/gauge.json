@@ -1,0 +1,83 @@
+{
+ "header": {
+  "apiLevel": 7,
+  "width": 320,
+  "height": 120,
+  "profiles": 513,
+  "contentDescription": "Tap RC parity test"
+ },
+ "root": [
+  {
+   "global": [
+    {
+     "resources": {
+      "variables": [
+       {
+        "name": "t.f",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "t.g",
+        "value": 0,
+        "export": true
+       },
+       {
+        "name": "t.s",
+        "type": "string",
+        "value": "-",
+        "export": true
+       },
+       {
+        "name": "sweep",
+        "value": "(min(max(@t.f, 0.0), 100.0) * 2.7)",
+        "export": true
+       },
+       {
+        "name": "shape",
+        "value": "((0 - max((@t.f * @t.g), sqrt(abs((@t.g - @t.f))))) * 0.25)",
+        "export": true
+       },
+       {
+        "name": "trig",
+        "value": "pow(sin(atan2(@t.f, @t.g)), 3.0)",
+        "export": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "column": {
+    "modifiers": [
+     "fillMaxSize",
+     {
+      "padding": 8
+     }
+    ],
+    "children": [
+     {
+      "text": {
+       "text": "@t.s",
+       "fontSize": 16,
+       "color": "#FF000000"
+      }
+     },
+     {
+      "text": {
+       "text": {
+        "type": "textFromFloat",
+        "value": "@sweep",
+        "before": 3,
+        "after": 2
+       },
+       "fontSize": 16,
+       "color": "#FF000000"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

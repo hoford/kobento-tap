@@ -1,0 +1,7 @@
+{
+ "ceiling": {
+  "fuel": 777,
+  "timers": 3,
+  "minIntervalMs": 25
+ }
+}

@@ -1,0 +1,2 @@
+load error t: main.fs:5: s>field: field 'f' is a number in conform.thing@1
+> tick

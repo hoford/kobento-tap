@@ -1,0 +1,2 @@
+load error t: main.fs:6: missing '"'
+> tick

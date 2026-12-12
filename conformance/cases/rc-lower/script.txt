@@ -1,0 +1,8 @@
+tick
+lower pct-of used=@mem.used total=@mem.total
+lower both u=@a t=@b
+lower shape
+lower trig x=@t
+lower uses-const
+lower nosuch
+image

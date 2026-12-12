@@ -1,0 +1,10 @@
+{
+ "tap": "limit-heap",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {},
+ "limits": {
+  "logPerSec": 10000,
+  "heapBytes": 64
+ }
+}

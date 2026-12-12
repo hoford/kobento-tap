@@ -1,0 +1,27 @@
+log t 1 loaded frames 1 as conform.thing@1 (215 bytes code, 0 bytes data, 13 syscalls)
+t.f=9
+t.items.0.t=a
+t.items.0.v=1.5
+t.items.1.t=42
+t.items.n=2
+t.n=7
+t.out=3.75
+t.s=hi
+t._ok=1
+t._err=
+t._ts=1767225600
+@commit
+load t ok code=215 fnv=bebf9f9e data=0 strings=3
+> action tap://t/go
+> tick
+> advance 1000
+> action tap://t/go
+> tick
+t._ts=1767225601
+@commit
+> action tap://t/stop
+> tick
+t._ok=0
+t._err=stale-data
+@commit
+stats t callbacks=4 faults=0 throttled=0 logsDropped=0 executed=130 handles=0 heap=0

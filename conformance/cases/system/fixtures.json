@@ -1,0 +1,127 @@
+{
+ "system": {
+  "text": {
+   "dev.host": "bench",
+   "dev.os": "TestOS 1.0",
+   "dev.model": "Model9",
+   "dev.chip": "Chip X",
+   "net.ip": "10.0.0.7",
+   "net.if": "en0",
+   "wifi.ssid": "Lab"
+  },
+  "number": {
+   "uptime": 93784,
+   "loadavg": 1.25,
+   "thermal": 1,
+   "mem.total": 17179869184,
+   "mem.used": 8589934592,
+   "swap.used": 1048576,
+   "batt.pct": 81,
+   "batt.charging": 1,
+   "on.ac": 1,
+   "batt.mins": 0,
+   "disk.total": 494384795648,
+   "disk.free": 123456789012,
+   "wifi.rssi": -58,
+   "wifi.on": 1
+  },
+  "cpu": [
+   [
+    [
+     100,
+     1000
+    ],
+    [
+     200,
+     1000
+    ]
+   ],
+   [
+    [
+     150,
+     1100
+    ],
+    [
+     300,
+     1100
+    ]
+   ],
+   [
+    [
+     150,
+     1200
+    ],
+    [
+     400,
+     1200
+    ]
+   ]
+  ],
+  "net": [
+   [
+    5000000000,
+    1000
+   ],
+   [
+    5000004096,
+    1512
+   ],
+   [
+    4000000000,
+    2000
+   ]
+  ],
+  "procs": [
+   [
+    {
+     "name": "a",
+     "cpuSec": 10,
+     "mem": 300,
+     "pid": 5
+    },
+    {
+     "name": "b",
+     "cpuSec": 20,
+     "mem": 100,
+     "pid": 3
+    },
+    {
+     "name": "c",
+     "cpuSec": 5,
+     "mem": 300,
+     "pid": 9
+    }
+   ],
+   [
+    {
+     "name": "a",
+     "cpuSec": 11,
+     "mem": 300,
+     "pid": 5
+    },
+    {
+     "name": "b",
+     "cpuSec": 20.5,
+     "mem": 100,
+     "pid": 3
+    },
+    {
+     "name": "c",
+     "cpuSec": 6,
+     "mem": 300,
+     "pid": 9
+    },
+    {
+     "name": "d",
+     "cpuSec": 1,
+     "mem": 50,
+     "pid": 1
+    }
+   ]
+  ],
+  "wall": [
+   100,
+   102
+  ]
+ }
+}

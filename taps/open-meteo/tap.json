@@ -1,9 +1,1 @@
-{"tap": "open-meteo", "version": "0.1.0", "implements": "weather.current@1",
- "caps": {"net.http": {"hosts": ["api.open-meteo.com"]}, "json": {}},
- "config": {
-   "lat":   {"type": "float", "default": 51.5072},
-   "lon":   {"type": "float", "default": -0.1276},
-   "place": {"type": "string", "default": "London"},
-   "interval": {"type": "int", "default": 600000}
- },
- "budget": {"fuel": 100000, "inflight": 1}}
+{"tap": "open-meteo", "version": "0.1.0", "implements": "weather.current@1", "caps": {"web.http": {"hosts": ["api.open-meteo.com"]}, "web.json": {}}, "config": {"lat": {"type": "float", "default": 51.5072}, "lon": {"type": "float", "default": -0.1276}, "place": {"type": "string", "default": "London"}, "interval": {"type": "int", "default": 600000}}, "budget": {"fuel": 100000, "inflight": 1}}

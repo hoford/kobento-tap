@@ -1,0 +1,2 @@
+load error t: main.fs:5: 'http' needs capability "web.http", which caps-denied/tap.json does not grant
+> tick

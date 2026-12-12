@@ -1,0 +1,23 @@
+{
+ "http": {
+  "https://api.example.com/ok": {
+   "status": 200,
+   "body": "{\"temp\": 18.25, \"name\": \"Paris\", \"list\": [1, 2, 3], \"deep\": {\"x\": [{\"y\": 5}]}}"
+  },
+  "https://api.example.com/500": {
+   "status": 500,
+   "body": "oops"
+  },
+  "https://api.example.com/bad": {
+   "status": 200,
+   "body": "{not json"
+  },
+  "https://api.example.com/down": {
+   "error": "connection refused"
+  },
+  "https://api.example.com/big": {
+   "status": 200,
+   "body": "0123456789012345678901234567890123456789"
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "tap": "timer-limits",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {},
+ "limits": {
+  "logPerSec": 10000,
+  "timers": 2,
+  "minIntervalMs": 50
+ }
+}

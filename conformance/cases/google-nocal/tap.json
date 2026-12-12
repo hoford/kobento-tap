@@ -1,0 +1,11 @@
+{
+ "tap": "google-nocal",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "google.calendar": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

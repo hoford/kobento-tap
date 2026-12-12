@@ -1,0 +1,2 @@
+load error t: main.fs:5: unbalanced control flow in 'main'
+> tick

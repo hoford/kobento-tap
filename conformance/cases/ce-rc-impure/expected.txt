@@ -1,0 +1,2 @@
+load error t: main.fs:5: rc: word 'p' uses '1' (integer literal; use 2e for a float)
+> tick

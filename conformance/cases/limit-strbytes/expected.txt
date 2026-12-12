@@ -1,0 +1,11 @@
+log t 1 loaded limit-strbytes 1 as conform.thing@1 (77 bytes code, 0 bytes data, 4 syscalls)
+log t 1 abcdabcd
+log t 1 abcdabcdabcdabcd
+fault t 3 fault (nomem): string of 32 bytes is over strBytes
+t._ok=0
+t._err=nomem
+t._ts=1767225600
+@commit
+load t ok code=77 fnv=ec7eb963 data=0 strings=1
+> tick
+stats t callbacks=1 faults=1 throttled=0 logsDropped=0 executed=34 handles=0 heap=0

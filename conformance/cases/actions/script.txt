@@ -1,0 +1,6 @@
+action tap://t/go?by=5&name=ada
+action tap://t/stop
+action tap://t/a
+action tap://nobody/go
+action tap://t/go
+tick

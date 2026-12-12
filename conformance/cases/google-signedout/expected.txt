@@ -1,0 +1,10 @@
+log t 1 loaded google-signedout 1 as conform.thing@1 (55 bytes code, 0 bytes data, 5 syscalls)
+log t 1 -1
+log t 1 
+log t 1 0
+load t ok code=55 fnv=c12a644e data=0 strings=0
+> tick
+log t 2 google: not signed in
+log t 1 -1
+log t 1 0
+stats t callbacks=2 faults=0 throttled=0 logsDropped=0 executed=21 handles=0 heap=0

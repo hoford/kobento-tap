@@ -1,0 +1,11 @@
+{
+ "shape": "conform.thing",
+ "version": 1,
+ "max_hz": 4,
+ "fields": {
+  "n": "int"
+ },
+ "actions": [
+  "go"
+ ]
+}

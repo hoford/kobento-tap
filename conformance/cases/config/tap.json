@@ -1,0 +1,27 @@
+{
+ "tap": "config",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {},
+ "config": {
+  "place": {
+   "type": "string",
+   "default": "London"
+  },
+  "zone": {
+   "type": "string",
+   "default": "Europe"
+  },
+  "lat": {
+   "type": "float",
+   "default": 51.5072
+  },
+  "n": {
+   "type": "int",
+   "default": 600000
+  }
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

@@ -1,0 +1,2 @@
+load error t: main.fs:5: 'main' is not defined yet: use recurse
+> tick

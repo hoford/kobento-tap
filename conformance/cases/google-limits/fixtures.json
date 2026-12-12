@@ -1,0 +1,51 @@
+{
+ "google": {
+  "account": "ada@example.com",
+  "chat.spaces": {
+   "json": [
+    {
+     "id": "spaces/A",
+     "name": "Grace Hopper",
+     "type": "DM",
+     "last": "see you",
+     "unread": 1
+    },
+    {
+     "id": "spaces/B",
+     "name": "Team",
+     "type": "SPACE",
+     "last": "ok",
+     "unread": 0
+    }
+   ]
+  },
+  "chat.messages": {
+   "json": [
+    {
+     "id": "m1",
+     "text": "hello",
+     "sender": "Grace Hopper",
+     "mine": false,
+     "time": 1767225600
+    }
+   ]
+  },
+  "chat.send": {
+   "json": {
+    "id": "m2",
+    "time": 1767225660
+   }
+  },
+  "calendar.events": {
+   "json": [
+    {
+     "id": "e1",
+     "title": "Standup",
+     "start": 1767258000,
+     "end": 1767258900,
+     "where": "Room 1"
+    }
+   ]
+  }
+ }
+}

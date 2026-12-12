@@ -1,0 +1,9 @@
+{
+ "tap": "reader",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "storage.doc": {},
+  "storage.kv": {}
+ }
+}

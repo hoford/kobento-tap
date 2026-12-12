@@ -1,4 +1,4 @@
-\ open-meteo: implements weather.current@1.   caps: net.http (api.open-meteo.com) json
+\ open-meteo: implements weather.current@1.   caps: web.http (api.open-meteo.com) web.json
 \ No API key. Numbers are emitted in canonical units; *_text follows the user's units.
 
 : url ( -- s )

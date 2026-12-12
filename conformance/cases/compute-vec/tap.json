@@ -1,0 +1,11 @@
+{
+ "tap": "compute-vec",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "compute.vec": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

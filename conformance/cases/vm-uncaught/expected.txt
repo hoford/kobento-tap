@@ -1,0 +1,9 @@
+log t 1 loaded vm-uncaught 1 as conform.thing@1 (29 bytes code, 0 bytes data, 3 syscalls)
+fault t 3 fault (div0): division by zero
+t._ok=0
+t._err=div0
+t._ts=1767225600
+@commit
+load t ok code=29 fnv=4f71a404 data=0 strings=0
+> tick
+stats t callbacks=1 faults=1 throttled=0 logsDropped=0 executed=3 handles=0 heap=0

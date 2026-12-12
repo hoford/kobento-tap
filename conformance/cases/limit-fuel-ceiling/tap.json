@@ -1,0 +1,13 @@
+{
+ "tap": "limit-fuel-ceiling",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {},
+ "limits": {
+  "logPerSec": 10000,
+  "fuel": 999999999,
+  "data": 999999999,
+  "timers": 1000,
+  "minIntervalMs": 1
+ }
+}

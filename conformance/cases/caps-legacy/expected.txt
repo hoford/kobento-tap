@@ -1,0 +1,11 @@
+log t 1 loaded caps-legacy 1 as conform.thing@1 (86 bytes code, 0 bytes data, 8 syscalls)
+log t 1 0
+log t 1 0
+load t ok code=86 fnv=391ca6c8 data=0 strings=2
+> tick
+log t 1 200
+log t 1 0
+log t 1 0
+log t 1 0
+log t 1 42
+stats t callbacks=2 faults=0 throttled=0 logsDropped=0 executed=33 handles=0 heap=0

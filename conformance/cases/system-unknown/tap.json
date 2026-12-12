@@ -1,0 +1,14 @@
+{
+ "tap": "system-unknown",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "system.power": {},
+  "system.wifi": {},
+  "system.mem": {},
+  "system.dev": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

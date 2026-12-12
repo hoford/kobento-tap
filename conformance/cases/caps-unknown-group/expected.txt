@@ -1,0 +1,2 @@
+load error t: unknown capability group "bogus.thing"
+> tick

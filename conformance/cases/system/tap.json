@@ -1,0 +1,18 @@
+{
+ "tap": "system",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "system.dev": {},
+  "system.cpu": {},
+  "system.mem": {},
+  "system.power": {},
+  "system.disk": {},
+  "system.net": {},
+  "system.wifi": {},
+  "system.proc": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

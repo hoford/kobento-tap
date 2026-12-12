@@ -201,4 +201,28 @@ std::string quote(const std::string& s) {
     return o + "\"";
 }
 
+std::string dump(const Value& v) {
+    switch (v.t) {
+        case Value::Null: return "null";
+        case Value::Bool: return v.b ? "true" : "false";
+        case Value::Num: {
+            char b[32];
+            snprintf(b, sizeof b, "%.17g", v.n);
+            return b;
+        }
+        case Value::Str: return quote(v.s);
+        case Value::Arr: {
+            std::string o = "[";
+            for (size_t k = 0; k < v.a.size(); k++) o += (k ? "," : "") + dump(v.a[k]);
+            return o + "]";
+        }
+        case Value::Obj: {
+            std::string o = "{";
+            for (size_t k = 0; k < v.o.size(); k++) o += (k ? "," : "") + quote(v.o[k].first) + ":" + dump(v.o[k].second);
+            return o + "}";
+        }
+    }
+    return "null";
+}
+
 }  // namespace tj

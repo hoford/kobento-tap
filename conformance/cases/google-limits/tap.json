@@ -1,0 +1,14 @@
+{
+ "tap": "google-limits",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "google.chat": {},
+  "web.json": {}
+ },
+ "limits": {
+  "logPerSec": 10000,
+  "googleInflight": 8,
+  "googlePerMin": 3
+ }
+}

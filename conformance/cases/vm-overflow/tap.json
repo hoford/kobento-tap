@@ -1,0 +1,12 @@
+{
+ "tap": "vm-overflow",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {},
+ "limits": {
+  "logPerSec": 10000,
+  "dstack": 16,
+  "rstack": 16,
+  "fstack": 4
+ }
+}

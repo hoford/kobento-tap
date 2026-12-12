@@ -1,0 +1,2 @@
+load error t: main.fs defines no 'main'
+> tick

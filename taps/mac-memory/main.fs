@@ -1,4 +1,4 @@
-\ mac-memory: implements sys.memory@1.   caps: mem
+\ mac-memory: implements sys.memory@1.   caps: system.mem
 \ Sends bytes; the document derives the percentage itself (rc: pct-of, lowered by tapc).
 
 : poll ( -- )

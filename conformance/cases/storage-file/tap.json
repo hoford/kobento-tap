@@ -1,0 +1,13 @@
+{
+ "tap": "storage-file",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "storage.file": {}
+ },
+ "limits": {
+  "logPerSec": 10000,
+  "files": 1,
+  "fileBytes": 12
+ }
+}

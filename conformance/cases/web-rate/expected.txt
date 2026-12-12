@@ -1,0 +1,20 @@
+log t 1 loaded web-rate 1 as conform.thing@1 (105 bytes code, 0 bytes data, 6 syscalls)
+log t 1 0
+log t 1 0
+log t 1 0
+log t 2 http: httpPerMin reached
+log t 1 -8
+load t ok code=105 fnv=4a980111 data=0 strings=2
+> tick
+log t 1 200
+log t 1 200
+log t 1 200
+> advance 59990
+> advance 10
+log t 1 a minute on
+log t 1 0
+log t 1 0
+> tick
+log t 1 200
+log t 1 200
+stats t callbacks=7 faults=0 throttled=0 logsDropped=0 executed=108 handles=0 heap=0

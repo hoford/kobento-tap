@@ -1,0 +1,18 @@
+log t 1 loaded storage-file 1 as conform.thing@1 (163 bytes code, 0 bytes data, 9 syscalls)
+log t 1 0
+log t 1 0
+log t 1 0
+log t 1 hello world
+log t 1 -2
+log t 1 0
+log t 1 1
+log t 1 0
+log t 1 a.txt
+log t 1 -4
+log t 1 
+log t 1 0
+log t 1 0
+log t 1 -11
+load t ok code=163 fnv=94f52fad data=0 strings=8
+> tick
+stats t callbacks=1 faults=0 throttled=0 logsDropped=0 executed=71 handles=0 heap=0

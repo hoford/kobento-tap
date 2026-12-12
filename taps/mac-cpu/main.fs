@@ -1,4 +1,4 @@
-\ mac-cpu: implements sys.cpu@1.   caps: cpu
+\ mac-cpu: implements sys.cpu@1.   caps: system.cpu
 \ Keeps a 30-sample history in its own data arena and emits it as a list.
 
 create hist #hist.cap floats allot        \ ring of the last 30 loads, oldest first

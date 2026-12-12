@@ -1,0 +1,14 @@
+{
+ "tap": "storage-quota",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "storage.kv": {}
+ },
+ "limits": {
+  "logPerSec": 10000,
+  "kvKeys": 2,
+  "kvBytes": 24,
+  "writesPerMin": 4
+ }
+}

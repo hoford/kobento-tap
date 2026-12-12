@@ -1,4 +1,4 @@
-\ mac-procs: implements sys.procs@1.   caps: proc
+\ mac-procs: implements sys.procs@1.   caps: system.proc
 \ The document's "sort" action toggles CPU / memory order; the Tap keeps that state.
 
 variable order                                   \ sort:cpu or sort:mem

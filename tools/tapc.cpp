@@ -5,14 +5,20 @@
 //   tapc disasm <image.tapf>                        list the bytecode
 //   tapc lower  <file.fs> <word> [in=expr ...]      a pure rc: word → RC expression (json2rc syntax)
 //   tapc syscalls                                   the syscall table (name, capability, effect)
+//   tapc limits                                     the Tap Limits: default and host ceiling
+//   tapc conform [--bless|--print] <case-dir>...    run conformance cases (docs/PARITY.md)
+#include "host/conform.h"
 #include "host/tap_host.h"
 #include "vm/tapforth.h"
 
+#include <algorithm>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <fstream>
 #include <sstream>
 #include <string>
+#include <vector>
 
 using namespace taphost;
 using namespace tapforth;
@@ -27,7 +33,9 @@ static int usage() {
                  "       tapc build  <tapdir> <shape.json> -o out.tapf\n"
                  "       tapc disasm <image.tapf>\n"
                  "       tapc lower  <file.fs> <word> [input=expr ...]\n"
-                 "       tapc syscalls\n");
+                 "       tapc syscalls\n"
+                 "       tapc limits\n"
+                 "       tapc conform [--bless|--print] <case-dir>...\n");
     return 2;
 }
 
@@ -73,6 +81,42 @@ int main(int argc, char** argv) {
         for (auto& [name, d] : defaultRegistry().all())
             std::printf("| `%s` | %s | `%s` |\n", name.c_str(), d.cap.c_str(), d.effect.c_str());
         return 0;
+    }
+
+    if (cmd == "limits") {
+        TapLimits d, c = TapLimits::hostCeiling();
+        std::printf("| limit | default | host ceiling |\n|---|---:|---:|\n");
+        for (auto& n : TapLimits::names())
+            std::printf("| `%s` | %lld | %lld |\n", n.c_str(), (long long) *d.field(n), (long long) *c.field(n));
+        return 0;
+    }
+
+    if (cmd == "conform" && argc >= 3) {
+        bool bless = false, print = false;
+        int failed = 0, passed = 0;
+        for (int i = 2; i < argc; i++) {
+            std::string a = argv[i];
+            if (a == "--bless") { bless = true; continue; }
+            if (a == "--print") { print = true; continue; }
+            std::string dir = a;
+            while (dir.size() > 1 && dir.back() == '/') dir.pop_back();
+            std::string shared = dir.substr(0, dir.find_last_of('/')) + "/../shape.json";
+            std::string trace = runConformCase(dir, shared);
+            if (print) { std::fputs(trace.c_str(), stdout); continue; }
+            if (bless) {
+                std::ofstream(dir + "/expected.txt", std::ios::binary) << trace;
+                std::printf("blessed %s\n", dir.c_str());
+                continue;
+            }
+            std::ifstream in(dir + "/expected.txt", std::ios::binary);
+            std::stringstream ss;
+            ss << in.rdbuf();
+            if (in && ss.str() == trace) { passed++; continue; }
+            failed++;
+            std::printf("FAIL %s\n--- expected\n%s--- got\n%s", dir.c_str(), ss.str().c_str(), trace.c_str());
+        }
+        if (!bless && !print) std::printf("conformance: %d passed, %d failed\n", passed, failed);
+        return failed ? 1 : 0;
     }
 
     if ((cmd == "check" || cmd == "build") && argc >= 4) {

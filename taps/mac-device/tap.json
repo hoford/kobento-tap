@@ -1,3 +1,1 @@
-{"tap": "mac-device", "version": "0.1.0", "implements": "sys.device@1",
- "caps": {"dev": {}},
- "config": {"interval": {"type": "int", "default": 2000}}}
+{"tap": "mac-device", "version": "0.1.0", "implements": "sys.device@1", "caps": {"system.dev": {}}, "config": {"interval": {"type": "int", "default": 2000}}}

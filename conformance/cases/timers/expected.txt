@@ -1,0 +1,10 @@
+log t 1 loaded timers 1 as conform.thing@1 (119 bytes code, 8 bytes data, 7 syscalls)
+load t ok code=119 fnv=c23f293d data=8 strings=2
+> run 1000
+log t 1 100
+log t 1 200
+log t 1 once
+log t 1 250
+log t 1 300
+log t 1 cancelled
+stats t callbacks=5 faults=0 throttled=0 logsDropped=0 executed=70 handles=0 heap=0

@@ -1,0 +1,10 @@
+log t 1 loaded vm-overflow 1 as conform.thing@1 (123 bytes code, 0 bytes data, 3 syscalls)
+log t 1 0
+log t 1 -21
+log t 1 -20
+log t 1 -22
+log t 1 1
+log t 1 0
+load t ok code=123 fnv=6c5a4a63 data=0 strings=0
+> tick
+stats t callbacks=1 faults=0 throttled=0 logsDropped=0 executed=225 handles=0 heap=0

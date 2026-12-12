@@ -1,0 +1,7 @@
+{
+ "system": {
+  "provides": [
+   "system.cpu"
+  ]
+ }
+}

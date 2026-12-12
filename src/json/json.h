@@ -32,5 +32,7 @@ struct Value {
 bool parse(const std::string& text, Value& out, std::string* err = nullptr);
 bool parseFile(const std::string& path, Value& out, std::string* err = nullptr);
 std::string quote(const std::string& s);
+// Compact JSON text; numbers as %.17g (exact round trip).
+std::string dump(const Value& v);
 
 }  // namespace tj

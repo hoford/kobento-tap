@@ -1,0 +1,2 @@
+load error t: needs service "system" (system.wifi), which this host does not provide
+> tick

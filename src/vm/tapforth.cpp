@@ -1,4 +1,5 @@
 #include "tapforth.h"
+#include "vm/fdlibm.h"
 
 #include <algorithm>
 #include <cctype>
@@ -8,6 +9,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
+#include <map>
 #include <unordered_set>
 
 namespace tapforth {
@@ -117,6 +119,11 @@ void Vm::runPrimitive(uint8_t op) {
 }
 
 static inline Cell flag(bool b) { return b ? -1 : 0; }
+
+// Transcendental words are computed in double and rounded once to binary32, here and in the
+// Java port (java/.../Vm.java), so both give the same bits: a float libm (sinf) and Java's
+// double Math would round differently. sin and cos are fdlibm's (vm/fdlibm.cpp), the same
+// algorithm as Java's StrictMath, bit for bit; tan, atan2 and pow still use the platform libm.
 
 static Cell f2s(float f) {
     if (std::isnan(f)) return 0;
@@ -258,7 +265,7 @@ void Vm::run(uint32_t ip) {
             case OP_CSTORE: { Cell a = pop(), v = pop(); cstore(a, (uint8_t) v); break; }
             case OP_PSTORE: { Cell a = pop(), v = pop(); store(a, (Cell) ((uint32_t) fetch(a) + (uint32_t) v)); break; }
             case OP_FFETCH: fpush(ffetch(pop())); break;
-            case OP_FSTORE: fstore(pop(), fpop()); break;
+            case OP_FSTORE: { Cell a = pop(); fstore(a, fpop()); break; }   // address first: a defined order
             case OP_CELLS: top() = (Cell) ((uint32_t) top() * 4); break;
             case OP_HERE: push((Cell) here); break;
 
@@ -296,13 +303,13 @@ void Vm::run(uint32_t ip) {
             case OP_FABS: fpush(std::fabs(fpop())); break;
             case OP_FMIN: { float b = fpop(), a = fpop(); fpush(std::fmin(a, b)); break; }
             case OP_FMAX: { float b = fpop(), a = fpop(); fpush(std::fmax(a, b)); break; }
-            case OP_FSQRT: fpush(std::sqrt(fpop())); break;
-            case OP_FSIN: fpush(std::sin(fpop())); break;
-            case OP_FCOS: fpush(std::cos(fpop())); break;
-            case OP_FTAN: fpush(std::tan(fpop())); break;
-            case OP_FATAN2: { float x = fpop(), y = fpop(); fpush(std::atan2(y, x)); break; }
-            case OP_FPOW: { float b = fpop(), a = fpop(); fpush(std::pow(a, b)); break; }
-            case OP_FMOD: { float b = fpop(), a = fpop(); fpush(std::fmod(a, b)); break; }
+            case OP_FSQRT: fpush((float) std::sqrt((double) fpop())); break;
+            case OP_FSIN: fpush((float) fdlibm::sin((double) fpop())); break;
+            case OP_FCOS: fpush((float) fdlibm::cos((double) fpop())); break;
+            case OP_FTAN: fpush((float) std::tan((double) fpop())); break;
+            case OP_FATAN2: { float x = fpop(), y = fpop(); fpush((float) std::atan2((double) y, (double) x)); break; }
+            case OP_FPOW: { float b = fpop(), a = fpop(); fpush((float) std::pow((double) a, (double) b)); break; }
+            case OP_FMOD: { float b = fpop(), a = fpop(); fpush((float) std::fmod((double) a, (double) b)); break; }
             case OP_FFLOOR: fpush(std::floor(fpop())); break;
             case OP_FROUND: fpush(std::round(fpop())); break;
             case OP_FCLAMP: { float hi = fpop(), lo = fpop(), x = fpop(); fpush(std::fmin(std::fmax(x, lo), hi)); break; }
@@ -365,7 +372,10 @@ Compiler::Compiler(Vm& v, Image& i, CompileHost& h) : vm(v), img(i), host(h) {
 }
 
 void Compiler::defineHostConstants() {
-    for (auto& [name, c] : host.constants) {
+    // In name order: a string constant takes the next string index, so the order is part of
+    // the bytecode (and must match the Java port).
+    std::map<std::string, CompileHost::Const> sorted(host.constants.begin(), host.constants.end());
+    for (auto& [name, c] : sorted) {
         switch (c.kind) {
             case CompileHost::Const::Int: dict[name] = Word{Word::Const, (uint32_t) c.i, 0, false}; break;
             case CompileHost::Const::Float: dict[name] = Word{Word::FConst, 0, c.f, true}; break;
@@ -464,35 +474,66 @@ uint16_t Compiler::importSlot(const std::string& name) {
     return k;
 }
 
+// Numbers, specified exactly (the Java port follows this, not a C library):
+//   decimal  [+|-]digit+            the value modulo 2^32 (so 4294967295 is -1)
+//   hex      0x<hex>+ or $<hex>+    likewise
+//   float    [+|-](digit+[.digit*] | .digit+)[(e|E)[+|-]digit*]   "1e", "2.5e-3", "100e",
+//            "1.5": correctly rounded to double, then to binary32.
 bool Compiler::number(const std::string& t, bool& isFloat, Cell& i, float& f) const {
+    auto isDigit = [](char c) { return c >= '0' && c <= '9'; };
+    auto hexVal = [](char c) {
+        if (c >= '0' && c <= '9') return c - '0';
+        if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+        if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+        return -1;
+    };
     if (t.empty()) return false;
-    const char* s = t.c_str();
-    char* end = nullptr;
-    // Hex: 0x1F or $1F
-    if ((t.size() > 2 && t[0] == '0' && (t[1] == 'x' || t[1] == 'X')) || (t.size() > 1 && t[0] == '$')) {
-        const char* h = t[0] == '$' ? s + 1 : s + 2;
-        unsigned long v = std::strtoul(h, &end, 16);
-        if (*end) return false;
+    size_t h = t[0] == '$' ? 1 : (t.size() > 2 && t[0] == '0' && (t[1] == 'x' || t[1] == 'X')) ? 2 : 0;
+    if (h && t.size() > h) {
+        uint32_t v = 0;
+        for (size_t k = h; k < t.size(); k++) {
+            int d = hexVal(t[k]);
+            if (d < 0) return false;
+            v = (v << 4) | (uint32_t) d;
+        }
         isFloat = false;
-        i = (Cell) (uint32_t) v;
+        i = (Cell) v;
         return true;
     }
-    long v = std::strtol(s, &end, 10);
-    if (*end == 0) { isFloat = false; i = (Cell) v; return true; }
-    // Floats: ANS style "1e", "1.5e0", "2.5e-3", and (a convenience) "1.5".
-    bool hasDigit = false, hasDotOrE = false;
-    for (char ch : t) {
-        if (std::isdigit((unsigned char) ch)) hasDigit = true;
-        else if (ch == '.' || ch == 'e' || ch == 'E') hasDotOrE = true;
-        else if (ch != '-' && ch != '+') return false;
+    size_t p = 0;
+    bool neg = false;
+    if (t[p] == '+' || t[p] == '-') neg = t[p++] == '-';
+    size_t intStart = p;
+    while (p < t.size() && isDigit(t[p])) p++;
+    if (p == t.size() && p > intStart) {
+        uint32_t v = 0;
+        for (size_t k = intStart; k < t.size(); k++) v = v * 10u + (uint32_t) (t[k] - '0');
+        isFloat = false;
+        i = (Cell) (neg ? 0u - v : v);
+        return true;
     }
-    if (!hasDigit || !hasDotOrE) return false;
+    size_t digits = p - intStart;
+    bool dotOrE = false;
+    if (p < t.size() && t[p] == '.') {
+        dotOrE = true;
+        p++;
+        while (p < t.size() && isDigit(t[p])) { p++; digits++; }
+    }
+    if (digits == 0) return false;
+    size_t mantEnd = p;
+    if (p < t.size() && (t[p] == 'e' || t[p] == 'E')) {
+        dotOrE = true;
+        p++;
+        if (p < t.size() && (t[p] == '+' || t[p] == '-')) p++;
+        while (p < t.size() && isDigit(t[p])) p++;
+    }
+    if (p != t.size() || !dotOrE) return false;
     std::string x = t;
-    if (x.back() == 'e' || x.back() == 'E') x.pop_back();   // "100e" = 100.0
-    double d = std::strtod(x.c_str(), &end);
-    if (*end) return false;
+    // "1e" and "1e+" have no exponent digits: the mantissa alone.
+    bool expDigits = mantEnd < t.size() && isDigit(t.back());
+    if (!expDigits) x = t.substr(0, mantEnd);
     isFloat = true;
-    f = (float) d;
+    f = (float) std::strtod(x.c_str(), nullptr);
     return true;
 }
 
@@ -612,7 +653,18 @@ void Compiler::interpretWord(const std::string& t) {
 }
 
 void Compiler::compileWord(const std::string& t) {
-    if (currentPure && t != ";") currentRc.body.push_back(t);
+    if (currentPure && t != ";") {
+        // A float constant goes into the lowerable body as its value ("%.9g"), so lowering
+        // needs no dictionary.
+        auto c = dict.find(t);
+        if (c != dict.end() && c->second.kind == Word::FConst) {
+            char b[32];
+            snprintf(b, sizeof b, "%.9g", (double) c->second.f);
+            currentRc.body.push_back(std::string(b) + "e");
+        } else {
+            currentRc.body.push_back(t);
+        }
+    }
     bool wasLit = lastWasLit;
     Cell lit = lastLit;
     lastWasLit = false;

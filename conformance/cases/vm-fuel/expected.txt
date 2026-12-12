@@ -1,0 +1,15 @@
+log t 1 loaded vm-fuel 1 as conform.thing@1 (63 bytes code, 0 bytes data, 4 syscalls)
+fault t 3 fault (fuel): out of fuel
+t._ok=0
+t._err=fuel
+t._ts=1767225600
+@commit
+load t ok code=63 fnv=3fc90952 data=0 strings=1
+> run 1000
+log t 1 tick
+fault t 3 fault (fuel): out of fuel
+log t 1 tick
+fault t 3 fault (fuel): out of fuel
+log t 1 tick
+fault t 3 fault (fuel): out of fuel
+stats t callbacks=4 faults=4 throttled=0 logsDropped=0 executed=2000 handles=0 heap=0

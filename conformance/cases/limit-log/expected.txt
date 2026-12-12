@@ -1,0 +1,10 @@
+log t 1 loaded limit-log 1 as conform.thing@1 (83 bytes code, 0 bytes data, 4 syscalls)
+log t 1 0
+log t 1 1
+log t 1 2
+load t ok code=83 fnv=a0670af3 data=0 strings=0
+> run 2000
+log t 1 100
+log t 1 101
+log t 1 102
+stats t callbacks=2 faults=0 throttled=0 logsDropped=14 executed=132 handles=0 heap=0

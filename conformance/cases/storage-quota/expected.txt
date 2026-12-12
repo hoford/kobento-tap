@@ -1,0 +1,13 @@
+log t 1 loaded storage-quota 1 as conform.thing@1 (132 bytes code, 0 bytes data, 6 syscalls)
+log t 1 0
+log t 1 0
+log t 1 -2
+log t 1 -2
+log t 1 0
+log t 1 2
+log t 1 0
+log t 1 -4
+log t 1 -8
+load t ok code=132 fnv=9790739e data=0 strings=8
+> tick
+stats t callbacks=1 faults=0 throttled=0 logsDropped=0 executed=51 handles=0 heap=0

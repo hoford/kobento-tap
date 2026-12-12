@@ -8,6 +8,7 @@ A **Tap** is a small, sandboxed program, written in **TapForth**, that reads par
 
 ```sh
 cmake -S . -B build -G Ninja && cmake --build build && ctest --test-dir build
+cmake -S . -B build-core -G Ninja -DKOBENTO_TAP_PLAYER=OFF && cmake --build build-core   # no player, no Skia
 build/kobento-tap-player bentos/mac-dashboard/bento.json 1000 640
 build/taprun bentos/mac-dashboard/bento.json --seconds 5          # tap lines on stdout
 build/tapc lower bentos/mac-dashboard/rc.fs gauge-sweep pct=@cpu.load
@@ -15,8 +16,20 @@ build/tapc lower bentos/mac-dashboard/rc.fs gauge-sweep pct=@cpu.load
 
 It needs `../kobento-libs` (the player) and `../kobento-tools` (json2rc, to regenerate the document) next to this checkout.
 
+A Tap asks for **services** (Web, Storage, Compute, Google, System) by capability group, and a host that doesn't provide one refuses to load the Tap. Every Tap runs under **Tap Limits**: fuel per callback and per second, memory, handles, timers, request rates, storage quotas, Google call rates and FFT size, each capped by the host. There are two implementations, C++ (`src/`) and Java (`java/`), and they are held to the same behaviour by a shared conformance suite (`conformance/`).
+
+```sh
+build-core/tapc conform conformance/cases/*      # C++: every case's trace must equal expected.txt
+conformance/run.sh                               # C++ and Java
+build/tap_rc_test .                              # a Tap driving a real RC document (rccore)
+java/test.sh && java/rc-test.sh                  # Java: unit tests + conformance; the same Tap in androidx remote-core
+```
+
 | Doc | What |
 |---|---|
+| [docs/SERVICES.md](docs/SERVICES.md) | The five services, their groups and syscalls, and the bridge a host implements |
+| [docs/TAP_LIMITS.md](docs/TAP_LIMITS.md) | Every limit, its default and host ceiling, and what happens at it |
+| [docs/PARITY.md](docs/PARITY.md) | How C++ and Java are kept identical: the conformance suite and the rules it enforces |
 | [docs/BUILT.md](docs/BUILT.md) | **What was built**, how it was verified, upstream bugs found, next steps |
 | [docs/TAPFORTH_VM.md](docs/TAPFORTH_VM.md) | The VM: machine model, instruction set, compiler, lowering, images |
 | [docs/taps-design.md](docs/taps-design.md) | The ecosystem design: Taps, Shapes, Bentos, wire format, binding |
@@ -25,7 +38,7 @@ It needs `../kobento-libs` (the player) and `../kobento-tools` (json2rc, to rege
 A minimal Tap (`taps/mac-memory/main.fs`):
 
 ```forth
-\ implements sys.memory@1.   caps: mem
+\ implements sys.memory@1.   caps: system.mem
 : poll ( -- )
   mem-used  fdup #used f>field   u:bytes st:short fmt-unit #used_text  s>field
   mem-total fdup #total f>field  u:bytes st:short fmt-unit #total_text s>field

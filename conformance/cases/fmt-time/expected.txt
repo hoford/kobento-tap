@@ -1,0 +1,45 @@
+log t 1 loaded fmt-time 1 as conform.thing@1 (228 bytes code, 0 bytes data, 7 syscalls)
+log t 1 14:05
+log t 1 14:05:09
+log t 1 Thu  1 Jan
+log t 1 Thu
+log t 1 in 0m 00s
+log t 1 2026-01-01 14:05
+log t 1 15:07
+log t 1 15:07:14
+log t 1 Thu  1 Jan
+log t 1 Thu
+log t 1 in 1h 02m
+log t 1 2026-01-01 15:07
+log t 1 13:05
+log t 1 13:05:09
+log t 1 Wed 31 Dec
+log t 1 Wed
+log t 1 1d 1h ago
+log t 1 2025-12-31 13:05
+log t 1 01:00
+log t 1 01:00:00
+log t 1 Thu  1 Jan
+log t 1 Thu
+log t 1 20454d 13h ago
+log t 1 1970-01-01 01:00
+log t 1 01:00
+log t 1 01:00:00
+log t 1 Tue 29 Feb
+log t 1 Tue
+log t 1 9438d 13h ago
+log t 1 2000-02-29 01:00
+log t 1 01:00
+log t 1 01:00:00
+log t 1 Wed 31 Dec
+log t 1 Wed
+log t 1 20455d 13h ago
+log t 1 1969-12-31 01:00
+log t 1 0m 59s
+log t 1 1h 00m
+log t 1 1d 1h
+log t 1 --
+log t 1 3600
+load t ok code=228 fnv=458950bd data=0 strings=0
+> tick
+stats t callbacks=1 faults=0 throttled=0 logsDropped=0 executed=297 handles=0 heap=0

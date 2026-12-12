@@ -1,0 +1,13 @@
+{
+ "tap": "compute-fft",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "compute.fft": {},
+  "compute.vec": {}
+ },
+ "limits": {
+  "logPerSec": 10000,
+  "fftMax": 8
+ }
+}

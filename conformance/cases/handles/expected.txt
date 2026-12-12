@@ -1,0 +1,9 @@
+log t 1 loaded handles 1 as conform.thing@1 (124 bytes code, 12 bytes data, 6 syscalls)
+log t 1 now
+load t ok code=124 fnv=bbeda2ea data=12 strings=4
+> action tap://t/go
+> tick
+log t 1 kept
+log t 1 -9
+log t 1 -9
+stats t callbacks=2 faults=0 throttled=0 logsDropped=0 executed=49 handles=1 heap=4

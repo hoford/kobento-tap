@@ -1,12 +1,9 @@
 #include "tap_host.h"
-
-#include <curl/curl.h>
+#include "host/text.h"
 
 #include <algorithm>
-#include <chrono>
 #include <cmath>
 #include <cstdio>
-#include <ctime>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -22,12 +19,10 @@ namespace taphost {
 std::string Value::text() const {
     if (t == Str) return s;
     if (t == Int) return std::to_string(i);
-    char b[32];
-    snprintf(b, sizeof b, "%.6g", f);
-    return b;
+    return text::g(f, 6);
 }
 
-static std::string linesOf(const std::vector<Change>& changes) {
+std::string tapLines(const std::vector<Change>& changes) {
     std::string out;
     for (auto& [name, v] : changes) {
         std::string text = v.text();
@@ -39,28 +34,141 @@ static std::string linesOf(const std::vector<Change>& changes) {
 }
 
 void LineSink::apply(const std::vector<Change>& changes) {
-    std::fputs(linesOf(changes).c_str(), stdout);
+    std::fputs(tapLines(changes).c_str(), stdout);
     std::fflush(stdout);
 }
 
-static size_t discard(char*, size_t s, size_t n, void*) { return s * n; }
+// ── Tap Limits ──────────────────────────────────────────────────────────
 
-void NetSink::apply(const std::vector<Change>& changes) {
-    // Synchronous and short: a LAN device. kobento-net ignores the @commit line today
-    // (lines without '=' are skipped), so sending it is forward-compatible.
-    CURL* c = curl_easy_init();
-    if (!c) return;
-    std::string body = linesOf(changes);
-    struct curl_slist* h = curl_slist_append(nullptr, "Content-Type: text/plain");
-    curl_easy_setopt(c, CURLOPT_URL, url.c_str());
-    curl_easy_setopt(c, CURLOPT_POSTFIELDS, body.c_str());
-    curl_easy_setopt(c, CURLOPT_HTTPHEADER, h);
-    curl_easy_setopt(c, CURLOPT_TIMEOUT_MS, 1500L);
-    curl_easy_setopt(c, CURLOPT_WRITEFUNCTION, discard);
-    CURLcode rc = curl_easy_perform(c);
-    if (rc != CURLE_OK) std::fprintf(stderr, "kobento-net: %s: %s\n", url.c_str(), curl_easy_strerror(rc));
-    curl_slist_free_all(h);
-    curl_easy_cleanup(c);
+const std::vector<std::string>& TapLimits::names() {
+    static const std::vector<std::string> n = {
+        "fuel", "fuelPerSec", "data", "code", "dstack", "rstack", "fstack", "handles", "strBytes",
+        "heapBytes", "timers", "minIntervalMs", "logPerSec", "faults", "httpInflight", "httpPerMin",
+        "httpBytes", "httpTimeoutMs", "kvKeys", "kvBytes", "files", "fileBytes", "writesPerMin",
+        "googleInflight", "googlePerMin", "fftMax"};
+    return n;
+}
+
+int64_t* TapLimits::field(const std::string& n) {
+    return const_cast<int64_t*>(static_cast<const TapLimits*>(this)->field(n));
+}
+
+const int64_t* TapLimits::field(const std::string& n) const {
+    if (n == "fuel") return &fuel;
+    if (n == "fuelPerSec") return &fuelPerSec;
+    if (n == "data") return &data;
+    if (n == "code") return &code;
+    if (n == "dstack") return &dstack;
+    if (n == "rstack") return &rstack;
+    if (n == "fstack") return &fstack;
+    if (n == "handles") return &handles;
+    if (n == "strBytes") return &strBytes;
+    if (n == "heapBytes") return &heapBytes;
+    if (n == "timers") return &timers;
+    if (n == "minIntervalMs") return &minIntervalMs;
+    if (n == "logPerSec") return &logPerSec;
+    if (n == "faults") return &faults;
+    if (n == "httpInflight") return &httpInflight;
+    if (n == "httpPerMin") return &httpPerMin;
+    if (n == "httpBytes") return &httpBytes;
+    if (n == "httpTimeoutMs") return &httpTimeoutMs;
+    if (n == "kvKeys") return &kvKeys;
+    if (n == "kvBytes") return &kvBytes;
+    if (n == "files") return &files;
+    if (n == "fileBytes") return &fileBytes;
+    if (n == "writesPerMin") return &writesPerMin;
+    if (n == "googleInflight") return &googleInflight;
+    if (n == "googlePerMin") return &googlePerMin;
+    if (n == "fftMax") return &fftMax;
+    return nullptr;
+}
+
+bool TapLimits::read(const tj::Value& obj, std::string& err) {
+    if (!obj.isObj()) { err = "\"limits\" must be an object"; return false; }
+    for (auto& [k, v] : obj.o) {
+        int64_t* f = field(k);
+        if (!f) { err = "unknown limit \"" + k + "\""; return false; }
+        if (!v.isNum() || v.n < 0) { err = "limit \"" + k + "\" must be a number >= 0"; return false; }
+        *f = v.n >= 9.0e18 ? INT64_MAX : (int64_t) v.n;
+    }
+    return true;
+}
+
+TapLimits TapLimits::capped(const TapLimits& ceiling) const {
+    TapLimits out = *this;
+    for (auto& n : names()) *out.field(n) = std::min(*field(n), *ceiling.field(n));
+    // minIntervalMs is a floor: the host's is the least a Tap may have.
+    out.minIntervalMs = std::max(minIntervalMs, ceiling.minIntervalMs);
+    return out;
+}
+
+tapforth::Limits TapLimits::vmLimits() const {
+    tapforth::Limits l;
+    l.dataBytes = (uint32_t) std::min<int64_t>(data, 1 << 26);
+    l.codeBytes = (uint32_t) std::min<int64_t>(code, 1 << 26);
+    l.dstack = (int) std::max<int64_t>(1, std::min<int64_t>(dstack, 65536));
+    l.rstack = (int) std::max<int64_t>(2, std::min<int64_t>(rstack, 65536));
+    l.fstack = (int) std::max<int64_t>(1, std::min<int64_t>(fstack, 65536));
+    l.fuel = (uint64_t) fuel;
+    return l;
+}
+
+TapLimits TapLimits::hostCeiling() {
+    TapLimits c;
+    c.fuel = 5000000; c.fuelPerSec = 20000000;
+    c.data = 262144; c.code = 262144; c.dstack = 1024; c.rstack = 256; c.fstack = 64;
+    c.handles = 4096; c.strBytes = 65536; c.heapBytes = 4 << 20;
+    c.timers = 64; c.minIntervalMs = 10; c.logPerSec = 100; c.faults = 20;
+    c.httpInflight = 8; c.httpPerMin = 600; c.httpBytes = 4 << 20; c.httpTimeoutMs = 30000;
+    c.kvKeys = 1024; c.kvBytes = 1 << 20; c.files = 256; c.fileBytes = 4 << 20; c.writesPerMin = 600;
+    c.googleInflight = 4; c.googlePerMin = 120; c.fftMax = 65536;
+    return c;
+}
+
+bool Rate::allow(double now, double windowMs, int64_t max) {
+    while (!at.empty() && at.front() <= now - windowMs) at.pop_front();
+    if ((int64_t) at.size() >= max) return false;
+    at.push_back(now);
+    return true;
+}
+
+// ── Capability groups and services ──────────────────────────────────────
+
+std::string serviceOf(const std::string& g) {
+    if (g == "core" || g == "str") return "core";
+    size_t dot = g.find('.');
+    return dot == std::string::npos ? g : g.substr(0, dot);
+}
+
+std::string canonicalGroup(const std::string& g) {
+    static const std::map<std::string, std::string> legacy = {
+        {"net.http", "web.http"}, {"json", "web.json"}, {"dev", "system.dev"}, {"cpu", "system.cpu"},
+        {"mem", "system.mem"}, {"power", "system.power"}, {"disk", "system.disk"},
+        {"net.if", "system.net"}, {"wifi", "system.wifi"}, {"proc", "system.proc"}};
+    auto it = legacy.find(g);
+    return it == legacy.end() ? g : it->second;
+}
+
+static bool knownGroup(const std::string& g) {
+    static const char* groups[] = {
+        "core", "str", "web.http", "web.json", "storage.kv", "storage.doc", "storage.file",
+        "compute.vec", "compute.fft", "google.account", "google.chat", "google.calendar",
+        "system.dev", "system.cpu", "system.mem", "system.power", "system.disk", "system.net",
+        "system.wifi", "system.proc"};
+    for (auto* x : groups) if (g == x) return true;
+    return false;
+}
+
+bool TapHost::provides(const std::string& g) const {
+    std::string s = serviceOf(g);
+    if (s == "core") return true;
+    if (g == "web.json" || g == "compute.vec") return true;   // pure, built in
+    if (s == "web") return services_.web != nullptr;
+    if (s == "storage") return services_.storage != nullptr;
+    if (s == "compute") return services_.compute != nullptr;
+    if (s == "google") return services_.google && (g == "google.account" || services_.google->provides(g));
+    if (s == "system") return services_.system && services_.system->provides(g);
+    return false;
 }
 
 // ── Shapes, manifests, bentos ───────────────────────────────────────────
@@ -85,6 +193,10 @@ static void loadFields(const tj::Value* obj, std::vector<FieldDef>& out) {
 bool Shape::load(const std::string& path, std::string& err) {
     tj::Value v;
     if (!tj::parseFile(path, v, &err)) return false;
+    return parse(v, path, err);
+}
+
+bool Shape::parse(const tj::Value& v, const std::string& where, std::string& err) {
     id = v.str("shape");
     version = (int) v.num("version", 1);
     maxHz = v.num("max_hz", 0);
@@ -102,7 +214,7 @@ bool Shape::load(const std::string& path, std::string& err) {
         if (acts->isArr()) for (auto& a : acts->a) actions.push_back(a.s);
         else if (acts->isObj()) for (auto& [n, _] : acts->o) actions.push_back(n);
     }
-    if (id.empty()) { err = path + ": no \"shape\" id"; return false; }
+    if (id.empty()) { err = where + ": no \"shape\" id"; return false; }
     return true;
 }
 
@@ -110,14 +222,19 @@ bool Manifest::load(const std::string& d, std::string& err) {
     dir = d;
     tj::Value v;
     if (!tj::parseFile(d + "/tap.json", v, &err)) return false;
+    return parse(v, d + "/tap.json", err);
+}
+
+bool Manifest::parse(const tj::Value& v, const std::string& where, std::string& err) {
     tap = v.str("tap");
     version = v.str("version");
     implements = v.str("implements");
     source = v.str("source", "main.fs");
     if (auto* c = v.get("caps"); c && c->isObj()) {
-        for (auto& [name, opts] : c->o) {
+        for (auto& [raw, opts] : c->o) {
+            std::string name = canonicalGroup(raw);
             caps[name] = opts;
-            if (name == "net.http")
+            if (name == "web.http")
                 if (auto* hs = opts.get("hosts"); hs && hs->isArr())
                     for (auto& h : hs->a) httpHosts.push_back(h.s);
         }
@@ -129,19 +246,26 @@ bool Manifest::load(const std::string& d, std::string& err) {
             config.push_back(cd);
         }
     }
+    // "budget" is the proof of concept's spelling of a few limits.
     if (auto* b = v.get("budget"); b && b->isObj()) {
-        limits.fuel = (uint64_t) b->num("fuel", (double) limits.fuel);
-        limits.dataBytes = (uint32_t) b->num("data", limits.dataBytes);
-        limits.codeBytes = (uint32_t) b->num("code", limits.codeBytes);
-        maxInflight = (int) b->num("inflight", maxInflight);
+        if (b->get("fuel")) limits.fuel = (int64_t) b->num("fuel");
+        if (b->get("data")) limits.data = (int64_t) b->num("data");
+        if (b->get("code")) limits.code = (int64_t) b->num("code");
+        if (b->get("inflight")) limits.httpInflight = (int64_t) b->num("inflight");
     }
-    if (tap.empty()) { err = d + "/tap.json: no \"tap\" name"; return false; }
+    if (auto* l = v.get("limits"))
+        if (!limits.read(*l, err)) { err = where + ": " + err; return false; }
+    if (tap.empty()) { err = where + ": no \"tap\" name"; return false; }
     return true;
 }
 
-bool Manifest::grants(const std::string& cap) const {
-    if (cap == "core" || cap == "str") return true;   // every Tap gets these
-    return caps.count(cap) > 0;
+bool Manifest::grants(const std::string& group) const {
+    if (group == "core" || group == "str") return true;   // every Tap gets these
+    if (caps.count(group)) return true;
+    // google.account comes with any other google group.
+    if (group == "google.account")
+        for (auto& [g, _] : caps) if (serviceOf(g) == "google") return true;
+    return false;
 }
 
 bool Bento::load(const std::string& path, std::string& err) {
@@ -149,6 +273,7 @@ bool Bento::load(const std::string& path, std::string& err) {
     if (!tj::parseFile(path, v, &err)) return false;
     dir = fs::path(path).parent_path().string();
     if (dir.empty()) dir = ".";
+    id = v.str("id", fs::path(dir).filename().string());
     auto rel = [&](const std::string& p) { return p.empty() ? p : (fs::path(dir) / p).lexically_normal().string(); };
     doc = rel(v.str("doc"));
     shapesDir = rel(v.str("shapes", "shapes"));
@@ -170,7 +295,8 @@ bool Bento::load(const std::string& path, std::string& err) {
 // ── Handles ─────────────────────────────────────────────────────────────
 
 Cell Handles::make(HandleEntry e) {
-    if (live_ >= maxLive_) throw Trap(tapforth::E_NOMEM, "too many live handles");
+    if (live_ >= maxLive) throw Trap(tapforth::E_NOMEM, "too many live handles");
+    if (bytes_ + e.bytes > maxBytes) throw Trap(tapforth::E_NOMEM, "heap limit reached");
     uint32_t idx;
     if (!free_.empty()) { idx = free_.back(); free_.pop_back(); }
     else {
@@ -184,6 +310,7 @@ Cell Handles::make(HandleEntry e) {
     e.kept = false;
     slots_[idx] = std::move(e);
     live_++;
+    bytes_ += slots_[idx].bytes;
     frame_.push_back(idx);
     return (Cell) (((uint32_t) slots_[idx].type << 24) | ((uint32_t) gen << 16) | idx);
 }
@@ -198,31 +325,28 @@ HandleEntry& Handles::get(Cell h, uint8_t type) {
 }
 
 void Handles::keep(Cell h) {
-    uint32_t idx = (uint32_t) h & 0xFFFF;
-    if (idx < slots_.size() && slots_[idx].live) slots_[idx].kept = true;
+    uint32_t u = (uint32_t) h, idx = u & 0xFFFF;
+    if (idx < slots_.size() && slots_[idx].live && slots_[idx].gen == (uint8_t) ((u >> 16) & 0xFF))
+        slots_[idx].kept = true;
+}
+
+void Handles::drop(uint32_t idx) {
+    uint8_t gen = slots_[idx].gen;
+    bytes_ -= slots_[idx].bytes;
+    slots_[idx] = HandleEntry();
+    slots_[idx].gen = gen;
+    free_.push_back(idx);
+    live_--;
 }
 
 void Handles::release(Cell h) {
     uint32_t u = (uint32_t) h, idx = u & 0xFFFF;
-    if (idx < slots_.size() && slots_[idx].live && slots_[idx].gen == (uint8_t) ((u >> 16) & 0xFF)) {
-        uint8_t gen = slots_[idx].gen;
-        slots_[idx] = HandleEntry();
-        slots_[idx].gen = gen;
-        free_.push_back(idx);
-        live_--;
-    }
+    if (idx < slots_.size() && slots_[idx].live && slots_[idx].gen == (uint8_t) ((u >> 16) & 0xFF)) drop(idx);
 }
 
 void Handles::endFrame() {
-    for (uint32_t idx : frame_) {
-        if (idx < slots_.size() && slots_[idx].live && !slots_[idx].kept) {
-            uint8_t gen = slots_[idx].gen;
-            slots_[idx] = HandleEntry();
-            slots_[idx].gen = gen;
-            free_.push_back(idx);
-            live_--;
-        }
-    }
+    for (uint32_t idx : frame_)
+        if (idx < slots_.size() && slots_[idx].live && !slots_[idx].kept) drop(idx);
     frame_.clear();
 }
 
@@ -281,10 +405,29 @@ void Tap::commit() {
     pending.clear();
     frame.emplace_back(instance + "._ok", Value::I(frameErr ? 0 : 1));
     frame.emplace_back(instance + "._err", Value::S(frameErr ? frameErrText : ""));
-    frame.emplace_back(instance + "._ts", Value::I((int64_t) std::time(nullptr)));
+    frame.emplace_back(instance + "._ts", Value::I(host->services().clock->epoch()));
     frameErr = false;
     frameErrText.clear();
     host->publish(*this, std::move(frame));
+}
+
+Cell Tap::str(const std::string& s) {
+    if ((int64_t) s.size() > limits.strBytes)
+        throw Trap(tapforth::E_NOMEM, "string of " + std::to_string(s.size()) + " bytes is over strBytes");
+    HandleEntry e;
+    e.type = H_STR;
+    e.s = s;
+    e.bytes = s.size();
+    return handles.make(std::move(e));
+}
+
+void Tap::charge(int64_t units) {
+    if (units <= 0) return;
+    if ((uint64_t) units > vm->fuel) {
+        vm->fuel = 0;
+        throw Trap(tapforth::E_FUEL, "out of fuel");
+    }
+    vm->fuel -= (uint64_t) units;
 }
 
 // ── Host ────────────────────────────────────────────────────────────────
@@ -295,36 +438,54 @@ Registry& defaultRegistry() {
         registerCore(x);
         registerJson(x);
         registerHttp(x);
+        registerStorage(x);
+        registerCompute(x);
+        registerGoogle(x);
         registerSystem(x);
         return x;
     }();
     return r;
 }
 
-TapHost::TapHost(Sink& sink, HostOptions opt) : sink_(sink), opt_(opt) {
-    curl_global_init(CURL_GLOBAL_DEFAULT);
-    worker_ = std::thread([this] { workerLoop(); });
+static Services desktopServices() {
+    Services s;
+    s.clock = std::make_shared<RealClock>();
+    s.web = curlWeb();
+    s.compute = std::make_shared<BuiltinCompute>();
+    s.system = nativeSystem();
+    return s;
+}
+
+TapHost::TapHost(Sink& sink, HostOptions opt) : TapHost(sink, opt, desktopServices()) {}
+
+TapHost::TapHost(Sink& sink, HostOptions opt, Services services)
+    : sink_(sink), opt_(opt), services_(std::move(services)) {
+    if (!services_.clock) services_.clock = std::make_shared<RealClock>();
+    uint32_t seed = services_.seed ? services_.seed : (uint32_t) (services_.clock->epoch() * 2654435761u) | 1u;
+    rng_ = Rng(seed);
 }
 
 TapHost::~TapHost() {
-    {
-        std::lock_guard<std::mutex> g(mu_);
-        stop_ = true;
-    }
-    cv_.notify_all();
-    if (worker_.joinable()) worker_.join();
+    // Providers may call back from their own threads: stop them while the inbox still exists.
+    // (A provider shared with something else must stop calling back once the host is gone.)
+    services_.web.reset();
+    services_.google.reset();
 }
 
-double TapHost::nowMs() const {
-    using namespace std::chrono;
-    static const auto t0 = steady_clock::now();
-    return duration<double, std::milli>(steady_clock::now() - t0).count();
-}
-
-void TapHost::log(const Tap& t, int level, const std::string& msg) {
+void TapHost::event(Tap& t, const std::string& kind, int level, const std::string& text) {
+    HostEvent e{t.instance, kind, text, level};
+    if (onEvent) { onEvent(e); return; }
     static const char* names[] = {"debug", "info", "warn", "error"};
     if (level <= 0 && !opt_.verbose) return;
-    std::fprintf(stderr, "[%s %s] %s\n", t.instance.c_str(), names[std::clamp(level, 0, 3)], msg.c_str());
+    std::fprintf(stderr, "[%s %s] %s\n", t.instance.c_str(), names[std::clamp(level, 0, 3)], text.c_str());
+}
+
+void TapHost::log(Tap& t, int level, const std::string& msg) {
+    if (!t.logRate.allow(nowMs(), 1000, t.limits.logPerSec)) {
+        t.logsDropped++;
+        return;
+    }
+    event(t, "log", level, msg);
 }
 
 bool TapHost::loadBento(const Bento& b) {
@@ -338,32 +499,52 @@ bool TapHost::loadBento(const Bento& b) {
             ok = false;
             continue;
         }
-        if (!loadTap(need.instance, b.tapsDir + "/" + need.tap, shape, need.config)) ok = false;
+        if (!loadTap(need.instance, b.tapsDir + "/" + need.tap, shape, need.config, "doc:" + b.id)) ok = false;
     }
     return ok;
 }
 
 bool TapHost::loadTap(const std::string& instance, const std::string& tapDir, const Shape& shape,
-                      const std::map<std::string, tj::Value>& config) {
+                      const std::map<std::string, tj::Value>& config, const std::string& docScope) {
     auto tap = std::make_unique<Tap>();
     Tap& t = *tap;
     t.host = this;
     t.instance = instance;
+    t.docScope = docScope;
     t.shape = shape;
     std::string err;
     if (!t.manifest.load(tapDir, err)) { errors_.push_back(instance + ": " + err); return false; }
     std::string want = shape.id + "@" + std::to_string(shape.version);
     std::string impl = t.manifest.implements;
-    if (impl.substr(0, impl.find('@')) != shape.id ||
-        impl.substr(impl.find('@') + 1, impl.find('.', impl.find('@')) - impl.find('@') - 1) != std::to_string(shape.version)) {
+    size_t at = impl.find('@');
+    std::string implId = impl.substr(0, at);
+    std::string implVer = at == std::string::npos ? "" : impl.substr(at + 1, impl.find('.', at) - at - 1);
+    if (implId != shape.id || implVer != std::to_string(shape.version)) {
         errors_.push_back(instance + ": tap '" + t.manifest.tap + "' implements " + impl + ", binding needs " + want);
         return false;
     }
+    // Every capability group must be one this host knows and provides: a Tap never runs
+    // without the backend it declared.
+    for (auto& [g, _] : t.manifest.caps) {
+        if (!knownGroup(g)) {
+            errors_.push_back(instance + ": unknown capability group \"" + g + "\"");
+            return false;
+        }
+        if (!provides(g)) {
+            errors_.push_back(instance + ": needs service \"" + serviceOf(g) + "\" (" + g +
+                              "), which this host does not provide");
+            return false;
+        }
+    }
+    t.limits = t.manifest.limits.capped(opt_.ceiling);
+    t.handles.maxLive = (size_t) t.limits.handles;
+    t.handles.maxBytes = (size_t) t.limits.heapBytes;
+
     // Config: manifest defaults, overridden by the binding.
     for (auto& cd : t.manifest.config) t.config[cd.name] = cd.def;
     for (auto& [k, v] : config) t.config[k] = v;
 
-    t.vm = std::make_unique<Vm>(t.manifest.limits);
+    t.vm = std::make_unique<Vm>(t.limits.vmLimits());
     Tap* tp = &t;
     t.vm->stringLiteral = [tp](uint16_t k) -> Cell {
         return k < tp->image.strings.size() ? tp->str(tp->image.strings[k]) : 0;
@@ -431,7 +612,7 @@ bool TapHost::loadTap(const std::string& instance, const std::string& tapDir, co
     };
 
     std::string srcPath = tapDir + "/" + t.manifest.source;
-    std::ifstream in(srcPath);
+    std::ifstream in(srcPath, std::ios::binary);
     if (!in) { errors_.push_back(instance + ": cannot read " + srcPath); return false; }
     std::stringstream ss;
     ss << in.rdbuf();
@@ -445,10 +626,11 @@ bool TapHost::loadTap(const std::string& instance, const std::string& tapDir, co
             return false;
         }
         taps_.push_back(std::move(tap));
-        invoke(t, mainXt);
-        log(t, 1, "loaded " + t.manifest.tap + " " + t.manifest.version + " as " + want + " (" +
+        event(t, "log", 1, "loaded " + t.manifest.tap + " " + t.manifest.version + " as " + want + " (" +
                   std::to_string(t.image.code.size()) + " bytes code, " + std::to_string(t.vm->here) +
                   " bytes data, " + std::to_string(t.image.imports.size()) + " syscalls)");
+        budgetLeft(t);
+        invoke(t, mainXt);
     } catch (const tapforth::CompileError& e) {
         errors_.push_back(instance + ": " + srcPath + ":" + std::to_string(e.line) + ": " + e.msg);
         return false;
@@ -459,21 +641,40 @@ bool TapHost::loadTap(const std::string& instance, const std::string& tapDir, co
     return true;
 }
 
+bool TapHost::budgetLeft(Tap& t) {
+    double window = std::floor(nowMs() / 1000.0) * 1000.0;
+    if (window != t.fuelWindow) {
+        t.fuelWindow = window;
+        t.fuelUsed = 0;
+    }
+    return t.fuelUsed < t.limits.fuelPerSec;
+}
+
 void TapHost::invoke(Tap& t, uint32_t xt, const std::function<void(Vm&)>& setup) {
     if (t.disabled) return;
     Vm& vm = *t.vm;
     vm.resetStacks();
+    vm.fuel = (uint64_t) t.limits.fuel;
     try {
         if (setup) setup(vm);
-        vm.fuel = t.manifest.limits.fuel;
         vm.execute(xt);
         if (vm.depth() != 0 && opt_.verbose)
             log(t, 2, "callback left " + std::to_string(vm.depth()) + " cells on the stack");
     } catch (const Trap& e) {
+        t.fuelUsed += t.limits.fuel - (int64_t) vm.fuel;
+        vm.fuel = 0;
+        t.callbacks++;
+        t.handles.endFrame();
         fault(t, e.msg, e.code);
+        return;
     } catch (const std::exception& e) {
+        t.fuelUsed += t.limits.fuel - (int64_t) vm.fuel;
+        t.callbacks++;
+        t.handles.endFrame();
         fault(t, e.what(), tapforth::E_BADOP);
+        return;
     }
+    t.fuelUsed += t.limits.fuel - (int64_t) vm.fuel;
     t.callbacks++;
     t.handles.endFrame();
 }
@@ -481,7 +682,7 @@ void TapHost::invoke(Tap& t, uint32_t xt, const std::function<void(Vm&)>& setup)
 void TapHost::fault(Tap& t, const std::string& why, int32_t code) {
     t.faults++;
     t.lastError = why;
-    log(t, 3, std::string("fault (") + tapforth::errName(code) + "): " + why);
+    event(t, "fault", 3, std::string("fault (") + tapforth::errName(code) + "): " + why);
     // The values stay as they were; the status says why they may be stale.
     t.pending.clear();
     t.frameErr = true;
@@ -491,9 +692,10 @@ void TapHost::fault(Tap& t, const std::string& why, int32_t code) {
     if (code == tapforth::E_FUEL)
         for (auto& tm : timers_)
             if (tm.tap == &t) tm.backoff = std::min(tm.backoff * 2, 8);
-    if (t.faults >= 20) {
+    if ((int64_t) t.faults >= t.limits.faults) {
         t.disabled = true;
-        log(t, 3, "disabled after 20 faults");
+        event(t, "disabled", 3, "disabled after " + std::to_string(t.faults) + " faults");
+        return;
     }
     if (t.errorXt >= 0 && code != tapforth::E_FUEL) {
         int32_t xt = t.errorXt;
@@ -516,82 +718,35 @@ void TapHost::publish(Tap&, std::vector<Change> frame) {
 }
 
 Cell TapHost::addTimer(Tap& t, uint32_t xt, int64_t ms, bool repeat) {
-    if (ms < 10) ms = 10;
-    int count = 0;
+    if (ms < t.limits.minIntervalMs) ms = t.limits.minIntervalMs;
+    int64_t count = 0;
     for (auto& tm : timers_) if (tm.tap == &t) count++;
-    if (count >= 16) throw Trap(tapforth::E_BUSY, "too many timers");
+    if (count >= t.limits.timers) throw Trap(tapforth::E_BUSY, "too many timers");
     Cell id = nextTimer_++;
     timers_.push_back(Timer{id, &t, xt, ms, nowMs() + (double) ms, repeat});
     return id;
 }
 
-void TapHost::cancelTimer(Cell id) {
-    timers_.erase(std::remove_if(timers_.begin(), timers_.end(), [id](const Timer& t) { return t.id == id; }),
+void TapHost::cancelTimer(Tap& t, Cell id) {
+    // A Tap can cancel only its own timers.
+    timers_.erase(std::remove_if(timers_.begin(), timers_.end(),
+                                 [&](const Timer& x) { return x.id == id && x.tap == &t; }),
                   timers_.end());
 }
 
-int TapHost::sendHttp(Tap& t, std::shared_ptr<HttpReq> req, uint32_t xt) {
-    if (t.inflight >= t.manifest.maxInflight) return tapforth::E_BUSY;
-    t.inflight++;
-    {
-        std::lock_guard<std::mutex> g(mu_);
-        todo_.push_back(Job{&t, xt, std::move(req), nullptr});
-    }
-    cv_.notify_one();
-    return 0;
-}
-
-static size_t collect(char* p, size_t s, size_t n, void* ud) {
-    auto* out = static_cast<std::string*>(ud);
-    if (out->size() + s * n > 4 * 1024 * 1024) return 0;   // cap at 4 MB
-    out->append(p, s * n);
-    return s * n;
-}
-
-void TapHost::workerLoop() {
-    for (;;) {
-        Job job;
-        {
-            std::unique_lock<std::mutex> g(mu_);
-            cv_.wait(g, [this] { return stop_ || !todo_.empty(); });
-            if (stop_) return;
-            job = std::move(todo_.front());
-            todo_.pop_front();
-        }
-        auto resp = std::make_shared<HttpResp>();
-        CURL* c = curl_easy_init();
-        if (c) {
-            struct curl_slist* hs = nullptr;
-            for (auto& [k, v] : job.req->headers) hs = curl_slist_append(hs, (k + ": " + v).c_str());
-            curl_easy_setopt(c, CURLOPT_URL, job.req->url.c_str());
-            curl_easy_setopt(c, CURLOPT_HTTPHEADER, hs);
-            curl_easy_setopt(c, CURLOPT_TIMEOUT_MS, job.req->timeoutMs);
-            curl_easy_setopt(c, CURLOPT_FOLLOWLOCATION, 0L);   // redirects would bypass the host allowlist
-            curl_easy_setopt(c, CURLOPT_USERAGENT, "kobento-tap/0.1");
-            curl_easy_setopt(c, CURLOPT_WRITEFUNCTION, collect);
-            curl_easy_setopt(c, CURLOPT_WRITEDATA, &resp->body);
-            curl_easy_setopt(c, CURLOPT_ACCEPT_ENCODING, "");
-            if (job.req->method == "POST") curl_easy_setopt(c, CURLOPT_POSTFIELDS, job.req->body.c_str());
-            CURLcode rc = curl_easy_perform(c);
-            if (rc == CURLE_OK) curl_easy_getinfo(c, CURLINFO_RESPONSE_CODE, &resp->status);
-            else resp->error = curl_easy_strerror(rc);
-            curl_slist_free_all(hs);
-            curl_easy_cleanup(c);
-        } else {
-            resp->error = "curl init failed";
-        }
-        job.resp = resp;
-        std::lock_guard<std::mutex> g(mu_);
-        done_.push_back(std::move(job));
-    }
+void TapHost::complete(Tap& t, uint32_t xt, std::function<void(Vm&)> setup, std::function<void()> after) {
+    std::lock_guard<std::mutex> g(mu_);
+    done_.push_back(Done{&t, xt, std::move(setup), std::move(after)});
 }
 
 void TapHost::tick() {
-    // 1. Actions from the document first: they are what the user is waiting on.
+    // 1. Actions from the document first: they are what the user is waiting on. A Tap over
+    //    its fuel for this second keeps its actions queued, in order, for the next second.
+    std::deque<std::pair<Tap*, std::string>> later;
     while (!actions_.empty()) {
         auto [tap, url] = actions_.front();
         actions_.pop_front();
-        // url is "<action>?query"; the id was resolved when it was queued.
+        if (!budgetLeft(*tap)) { later.emplace_back(tap, url); continue; }
         size_t q = url.find('?');
         std::string name = url.substr(0, q);
         tap->actionArgs.clear();
@@ -610,33 +765,39 @@ void TapHost::tick() {
         }
         tap->actionArgs.clear();
     }
+    actions_.swap(later);
 
-    // 2. Network completions.
-    std::deque<Job> done;
+    // 2. Service completions (HTTP, Google), in arrival order.
+    std::deque<Done> done;
     {
         std::lock_guard<std::mutex> g(mu_);
         done.swap(done_);
     }
-    for (auto& job : done) {
-        Tap& t = *job.tap;
-        t.inflight--;
-        auto resp = job.resp;
-        invoke(t, job.xt, [&t, resp](Vm& vm) {
-            HandleEntry e;
-            e.type = H_RESP;
-            e.resp = resp;
-            vm.push(t.handles.make(std::move(e)));
-            vm.push(resp->error.empty() ? (Cell) resp->status : tapforth::E_NET);
-        });
+    std::deque<Done> held;
+    for (auto& d : done) {
+        if (!budgetLeft(*d.tap)) { held.push_back(std::move(d)); continue; }
+        if (d.after) d.after();
+        invoke(*d.tap, d.xt, d.setup);
+    }
+    if (!held.empty()) {
+        std::lock_guard<std::mutex> g(mu_);
+        for (auto it = held.rbegin(); it != held.rend(); ++it) done_.push_front(std::move(*it));
     }
 
-    // 3. Timers. Callbacks may add or cancel timers, so run from a snapshot of due ids.
+    // 3. Timers. Callbacks may add or cancel timers, so run from a snapshot of due ids. A
+    //    Tap over its fuel for this second has its due timers moved to the next second.
     double now = nowMs();
     std::vector<Cell> due;
     for (auto& tm : timers_) if (tm.next <= now) due.push_back(tm.id);
     for (Cell id : due) {
         auto it = std::find_if(timers_.begin(), timers_.end(), [id](const Timer& t) { return t.id == id; });
         if (it == timers_.end()) continue;
+        if (!budgetLeft(*it->tap)) {
+            it->next = std::floor(now / 1000.0) * 1000.0 + 1000.0;
+            it->tap->throttled++;
+            event(*it->tap, "throttle", 2, "fuelPerSec spent: timer moved to the next second");
+            continue;
+        }
         Timer tm = *it;
         if (tm.repeat) it->next = now + (double) (tm.interval * tm.backoff);
         else timers_.erase(it);

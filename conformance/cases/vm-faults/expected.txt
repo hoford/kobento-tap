@@ -1,0 +1,23 @@
+log t 1 loaded vm-faults 1 as conform.thing@1 (326 bytes code, 0 bytes data, 3 syscalls)
+log t 1 -24
+log t 1 -24
+log t 1 -23
+log t 1 -23
+log t 1 -20
+log t 1 -21
+log t 1 -21
+log t 1 -26
+log t 1 -5
+log t 1 0
+log t 1 7
+log t 1 -22
+log t 1 -21
+log t 1 0
+log t 1 7
+log t 1 -23
+log t 1 -23
+log t 1 -20
+log t 1 0
+load t ok code=326 fnv=ed40c56e data=0 strings=0
+> tick
+stats t callbacks=1 faults=0 throttled=0 logsDropped=0 executed=125 handles=0 heap=0

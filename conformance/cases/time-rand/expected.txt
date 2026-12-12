@@ -1,0 +1,13 @@
+log t 1 loaded time-rand 1 as conform.thing@1 (105 bytes code, 0 bytes data, 8 syscalls)
+log t 1 0
+log t 1 1767225600
+log t 1 0
+log t 1 270369
+log t 1 67634689
+log t 1 -1647531835
+load t ok code=105 fnv=a9bbb155 data=0 strings=0
+> run 2000
+log t 1 1500
+log t 1 1767225601
+log t 1 307599695
+stats t callbacks=2 faults=0 throttled=0 logsDropped=0 executed=42 handles=0 heap=0

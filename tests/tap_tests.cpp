@@ -195,7 +195,7 @@ static void testHost() {
         CaptureSink sink;
         TapHost host(sink);
         CHECK(!host.loadTap("d", "tests/fixtures/denied", shape, {}));
-        CHECK(!host.errors().empty() && host.errors()[0].find("needs capability \"net.http\"") != std::string::npos);
+        CHECK(!host.errors().empty() && host.errors()[0].find("needs capability \"web.http\"") != std::string::npos);
     }
     {
         CaptureSink sink;

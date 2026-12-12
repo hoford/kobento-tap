@@ -1,0 +1,17 @@
+log t 1 loaded limit-faults 1 as conform.thing@1 (43 bytes code, 0 bytes data, 4 syscalls)
+load t ok code=43 fnv=9a6614fb data=0 strings=0
+> action tap://t/go
+> action tap://t/go
+> action tap://t/go
+> action tap://t/go
+> action tap://t/go
+> tick
+fault t 3 fault (div0): division by zero
+t._ok=0
+t._err=div0
+t._ts=1767225600
+@commit
+fault t 3 fault (div0): division by zero
+fault t 3 fault (div0): division by zero
+disabled t 3 disabled after 3 faults
+stats t callbacks=4 faults=3 throttled=0 logsDropped=0 executed=13 handles=0 heap=0 disabled

@@ -1,4 +1,4 @@
-\ mac-device: implements sys.device@1.   caps: dev
+\ mac-device: implements sys.device@1.   caps: system.dev
 \ Names change rarely; uptime, load and thermal state are polled.
 
 : thermal>text ( n -- s )

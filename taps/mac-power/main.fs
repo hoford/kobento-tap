@@ -1,4 +1,4 @@
-\ mac-power: implements power.battery@1.   caps: power
+\ mac-power: implements power.battery@1.   caps: system.power
 
 : source ( -- s )
   batt-pct 0< if s" No battery" exit then

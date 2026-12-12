@@ -1,0 +1,6 @@
+action tap://t/go
+action tap://t/go
+action tap://t/go
+action tap://t/go
+action tap://t/go
+tick
