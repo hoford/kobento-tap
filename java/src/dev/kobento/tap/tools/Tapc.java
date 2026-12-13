@@ -2,7 +2,11 @@ package dev.kobento.tap.tools;
 
 import dev.kobento.tap.Bytes;
 import dev.kobento.tap.desktop.TapRun;
+import dev.kobento.tap.host.FixtureGoogle;
+import dev.kobento.tap.host.FixtureSystem;
 import dev.kobento.tap.host.HostOptions;
+import dev.kobento.tap.host.MemoryStorage;
+import dev.kobento.tap.host.Services;
 import dev.kobento.tap.host.Conform;
 import dev.kobento.tap.host.Registry;
 import dev.kobento.tap.host.Shape;
@@ -91,7 +95,14 @@ public final class Tapc {
         if (cmd.equals("conform") && args.length >= 2) return conform(args);
 
         if ((cmd.equals("check") || cmd.equals("build")) && args.length >= 3) {
-            TapHost host = new TapHost(changes -> { }, new HostOptions(), TapRun.desktopServices());
+            // check compiles and links against the manifest's caps, whatever this machine provides:
+            // stand-in Google, System and Storage services (answering nothing) let a Tap needing a group
+            // the desktop lacks (google.calendar, system.loc) be checked here too.
+            Services services = TapRun.desktopServices();
+            services.google = new FixtureGoogle();
+            services.system = new FixtureSystem();
+            if (services.storage == null) services.storage = new MemoryStorage();
+            TapHost host = new TapHost(changes -> { }, new HostOptions(), services);
             try {
                 Tap t = loadOne(host, args[1], args[2]);
                 if (t == null) return 1;

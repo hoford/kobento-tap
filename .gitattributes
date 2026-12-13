@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# The s-line case tests a CR before a line feed: its source must keep both, byte for byte.
+conformance/cases/str-line/main.fs -text

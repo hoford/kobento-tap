@@ -9,6 +9,7 @@
 //   tapc conform [--bless|--print] <case-dir>...    run conformance cases (docs/PARITY.md)
 //   tapc bench [--warmup N] [--reps N] <case-dir>... time benchmark cases (bench/README.md)
 #include "host/conform.h"
+#include "host/fixtures.h"
 #include "host/tap_host.h"
 #include "vm/tapforth.h"
 
@@ -181,6 +182,12 @@ int main(int argc, char** argv) {
     if ((cmd == "check" || cmd == "build") && argc >= 4) {
         NullSink sink;
         TapHost host(sink);
+        // check compiles and links against the manifest's caps, whatever this machine provides:
+        // stand-in Google, System and Storage services (answering nothing) let a Tap needing a group
+        // the desktop lacks (google.calendar, system.loc) be checked here too.
+        host.services().google = std::make_shared<FixtureGoogle>();
+        host.services().system = std::make_shared<FixtureSystem>();
+        if (!host.services().storage) host.services().storage = std::make_shared<MemoryStorage>();
         Tap* t = loadOne(host, argv[2], argv[3]);
         if (!t) return 1;
         std::printf("%s %s implements %s: %zu bytes code, %u bytes data, %zu strings\n",

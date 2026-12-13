@@ -1,0 +1,2 @@
+action tap://t/go?text=h%C3%A9llo+world%21&a%26b=1%3D2&pct=50%25&bad=%zz%4&plain=x
+tick

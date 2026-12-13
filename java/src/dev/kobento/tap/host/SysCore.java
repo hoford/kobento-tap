@@ -189,6 +189,22 @@ public final class SysCore {
         r.add("s=", "str", "( a b -- flag )", (t, vm) -> {
             int b = vm.pop(), a = vm.pop(); vm.push(t.strOf(a).equals(t.strOf(b)) ? -1 : 0);
         });
+        r.add("s-line", "str", "( s n -- s ) the n-th line (from 0), without its end; empty past the last", (t, vm) -> {
+            int n = vm.pop();
+            String s = t.strOf(vm.pop());
+            int start = 0;
+            for (int k = 0; k < n && start >= 0; k++) {
+                int nl = s.indexOf('\n', start);
+                start = nl < 0 ? -1 : nl + 1;
+            }
+            String line = "";
+            if (n >= 0 && start >= 0 && start <= s.length()) {
+                int end = s.indexOf('\n', start);
+                line = s.substring(start, end < 0 ? s.length() : end);
+                if (line.endsWith("\r")) line = line.substring(0, line.length() - 1);
+            }
+            vm.push(t.str(line));
+        });
         r.add("s-trunc", "str", "( s n -- s ) cut to n characters, adding " + ELLIPSIS, (t, vm) -> {
             int n = vm.pop();
             String s = t.strOf(vm.pop());

@@ -14,6 +14,33 @@ using tapforth::Trap;
 
 namespace taphost {
 
+// An action argument's key or value, form-decoded: "+" is a space and "%XX" the byte XX (so UTF-8
+// text arrives as its bytes). A "%" not followed by two hex digits stays as it is.
+static int hexDigit(char c) {
+    if (c >= '0' && c <= '9') return c - '0';
+    if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+    if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+    return -1;
+}
+
+static std::string formDecode(const std::string& s) {
+    if (s.find_first_of("%+") == std::string::npos) return s;
+    std::string out;
+    out.reserve(s.size());
+    for (size_t i = 0; i < s.size(); i++) {
+        char c = s[i];
+        if (c == '+') {
+            out += ' ';
+        } else if (c == '%' && i + 2 < s.size() && hexDigit(s[i + 1]) >= 0 && hexDigit(s[i + 2]) >= 0) {
+            out += (char) (hexDigit(s[i + 1]) * 16 + hexDigit(s[i + 2]));
+            i += 2;
+        } else {
+            out += c;
+        }
+    }
+    return out;
+}
+
 // ── Values and sinks ────────────────────────────────────────────────────
 
 std::string Value::text() const {
@@ -154,7 +181,7 @@ static bool knownGroup(const std::string& g) {
         "core", "str", "web.http", "web.json", "storage.kv", "storage.doc", "storage.file",
         "compute.vec", "compute.fft", "google.account", "google.chat", "google.calendar",
         "system.dev", "system.cpu", "system.mem", "system.power", "system.disk", "system.net",
-        "system.wifi", "system.proc"};
+        "system.wifi", "system.proc", "system.loc"};
     for (auto* x : groups) if (g == x) return true;
     return false;
 }
@@ -755,7 +782,7 @@ void TapHost::tick() {
             std::string kv;
             while (std::getline(qs, kv, '&')) {
                 size_t eq = kv.find('=');
-                tap->actionArgs[kv.substr(0, eq)] = eq == std::string::npos ? "" : kv.substr(eq + 1);
+                tap->actionArgs[formDecode(kv.substr(0, eq))] = eq == std::string::npos ? "" : formDecode(kv.substr(eq + 1));
             }
         }
         for (size_t k = 0; k < tap->shape.actions.size(); k++) {

@@ -237,6 +237,18 @@ case("timer-limits", """
 : main ['] tick 1 every drop  ['] tick 1000 every drop  ['] tick 1000 every drop ;
 """, limits={"timers": 2, "minIntervalMs": 50}, script="run 200\n")
 
+case("str-line", """
+: show ( s n -- ) s-line dup s-len .n .s ;
+: main
+  s" Title\nsecond line\r\n\nlast" dup 0 show  dup 1 show  dup 2 show  dup 3 show  dup 4 show  -1 show
+  s" one" dup 0 show 1 show  s" " 0 show  s" a\n" 1 show ;
+""")
+
+case("actions-decoded", """
+: go ( -- ) s" text" arg-s .n .s  s" a&b" arg-s .n .s  s" pct" arg-s .n .s  s" bad" arg-s .n .s  s" plain" arg-s .n .s ;
+: main ['] go act:go on-action ;
+""", script="action tap://t/go?text=h%C3%A9llo+world%21&a%26b=1%3D2&pct=50%25&bad=%zz%4&plain=x\ntick\n")
+
 case("actions", """
 : go ( -- ) s" go" .s  s" by" arg-n .n .n  s" name" arg-s .n .s  s" none" arg-n .n .n ;
 : stop ( -- ) s" stop" .s ;
@@ -552,6 +564,16 @@ case("system-unknown", """
 : main batt-pct .n batt-mins .n wifi-rssi .n mem-total .f dev-host s-len .n ;
 """, caps={"system.power": {}, "system.wifi": {}, "system.mem": {}, "system.dev": {}}, fixtures={"system": {}})
 
+
+case("system-loc", """
+: main loc-ok .n loc-lat .f loc-lon .f loc-acc .f loc-age .n loc-place .s ;
+""", caps={"system.loc": {}}, fixtures={"system": {
+    "number": {"loc.lat": 51.5072, "loc.lon": -0.1276, "loc.acc": 35, "loc.age": 120},
+    "text": {"loc.place": "London"}}})
+
+case("system-loc-unknown", """
+: main loc-ok .n loc-lat .f loc-lon .f loc-acc .f loc-age .n loc-place s-len .n ;
+""", caps={"system.loc": {}}, fixtures={"system": {}})
 
 def write():
     if os.path.isdir(CASES):

@@ -32,7 +32,7 @@ public final class Groups {
         "core", "str", "web.http", "web.json", "storage.kv", "storage.doc", "storage.file",
         "compute.vec", "compute.fft", "google.account", "google.chat", "google.calendar",
         "system.dev", "system.cpu", "system.mem", "system.power", "system.disk", "system.net",
-        "system.wifi", "system.proc"};
+        "system.wifi", "system.proc", "system.loc"};
 
     public static boolean knownGroup(String g) {
         for (String x : GROUPS) if (g.equals(x)) return true;

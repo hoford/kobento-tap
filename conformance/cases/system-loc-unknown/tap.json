@@ -1,0 +1,11 @@
+{
+ "tap": "system-loc-unknown",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "system.loc": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

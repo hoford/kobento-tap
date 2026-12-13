@@ -412,7 +412,7 @@ public final class TapHost {
             if (q >= 0) {
                 for (String kv : getlineSplit(url.substring(q + 1), '&')) {
                     int eq = kv.indexOf('=');
-                    tap.actionArgs.put(eq < 0 ? kv : kv.substring(0, eq), eq < 0 ? "" : kv.substring(eq + 1));
+                    tap.actionArgs.put(formDecode(eq < 0 ? kv : kv.substring(0, eq)), eq < 0 ? "" : formDecode(kv.substring(eq + 1)));
                 }
             }
             for (int k = 0; k < tap.shape.actions.size(); k++) {
@@ -469,6 +469,33 @@ public final class TapHost {
     }
 
     // std::getline(stream, item, sep) over `s`: no item for an empty string or after a final separator.
+    // An action argument's key or value, form-decoded: "+" is a space and "%XX" the byte XX (so
+    // UTF-8 text arrives as its bytes, the runtime's string form). A "%" not followed by two hex
+    // digits stays as it is.
+    static String formDecode(String s) {
+        if (s.indexOf('%') < 0 && s.indexOf('+') < 0) return s;
+        StringBuilder b = new StringBuilder(s.length());
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '+') {
+                b.append(' ');
+            } else if (c == '%' && i + 2 < s.length() && hex(s.charAt(i + 1)) >= 0 && hex(s.charAt(i + 2)) >= 0) {
+                b.append((char) (hex(s.charAt(i + 1)) * 16 + hex(s.charAt(i + 2))));
+                i += 2;
+            } else {
+                b.append(c);
+            }
+        }
+        return b.toString();
+    }
+
+    private static int hex(char c) {
+        if (c >= '0' && c <= '9') return c - '0';
+        if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+        if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+        return -1;
+    }
+
     static List<String> getlineSplit(String s, char sep) {
         List<String> out = new ArrayList<>();
         int p = 0;

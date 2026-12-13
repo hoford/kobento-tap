@@ -1,0 +1,10 @@
+log t 1 loaded system-loc 1 as conform.thing@1 (66 bytes code, 0 bytes data, 9 syscalls)
+log t 1 -1
+log t 1 51.5071983
+log t 1 -0.127599999
+log t 1 35
+log t 1 120
+log t 1 London
+load t ok code=66 fnv=4538c777 data=0 strings=0
+> tick
+stats t callbacks=1 faults=0 throttled=0 logsDropped=0 executed=26 handles=0 heap=0

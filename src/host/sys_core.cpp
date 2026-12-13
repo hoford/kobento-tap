@@ -187,6 +187,22 @@ void registerCore(Registry& r) {
     r.add("s=", "str", "( a b -- flag )", [](Tap& t, Vm& vm) {
         Cell b = vm.pop(), a = vm.pop(); vm.push(t.strOf(a) == t.strOf(b) ? -1 : 0);
     });
+    r.add("s-line", "str", "( s n -- s ) the n-th line (from 0), without its end; empty past the last", [](Tap& t, Vm& vm) {
+        Cell n = vm.pop();
+        std::string s = t.strOf(vm.pop());
+        size_t start = 0;
+        for (Cell k = 0; k < n && start != std::string::npos; k++) {
+            size_t nl = s.find('\n', start);
+            start = nl == std::string::npos ? std::string::npos : nl + 1;
+        }
+        std::string line;
+        if (n >= 0 && start != std::string::npos && start <= s.size()) {
+            size_t end = s.find('\n', start);
+            line = s.substr(start, end == std::string::npos ? std::string::npos : end - start);
+            if (!line.empty() && line.back() == '\r') line.pop_back();
+        }
+        vm.push(t.str(line));
+    });
     r.add("s-trunc", "str", "( s n -- s ) cut to n characters, adding …", [](Tap& t, Vm& vm) {
         Cell n = vm.pop();
         std::string s = t.strOf(vm.pop());

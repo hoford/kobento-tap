@@ -1,0 +1,13 @@
+{
+ "system": {
+  "number": {
+   "loc.lat": 51.5072,
+   "loc.lon": -0.1276,
+   "loc.acc": 35,
+   "loc.age": 120
+  },
+  "text": {
+   "loc.place": "London"
+  }
+ }
+}

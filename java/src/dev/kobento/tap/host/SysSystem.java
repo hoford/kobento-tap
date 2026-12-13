@@ -183,6 +183,27 @@ public final class SysSystem {
         r.add("wifi-ssid", "system.wifi", "( -- s ) empty if unknown", (t, vm) -> vm.push(t.str(sys(t).text("wifi.ssid"))));
         r.add("wifi-on", "system.wifi", "( -- flag )", (t, vm) -> vm.push(flag(t, "wifi.on")));
 
+        // ── system.loc ────────────────────────────────────────────────────
+
+        // Where the device is, as its platform last knew it (no fix is requested by these words).
+
+        r.add("loc-ok", "system.loc", "( -- flag ) a position is known", (t, vm) ->
+
+                vm.push(!Double.isNaN(sys(t).number("loc.lat")) && !Double.isNaN(sys(t).number("loc.lon")) ? -1 : 0));
+
+        r.add("loc-lat", "system.loc", "( F: -- deg ) latitude, 0 if unknown", (t, vm) -> vm.fpush(num(t, "loc.lat")));
+
+        r.add("loc-lon", "system.loc", "( F: -- deg ) longitude, 0 if unknown", (t, vm) -> vm.fpush(num(t, "loc.lon")));
+
+        r.add("loc-acc", "system.loc", "( F: -- m ) accuracy radius, 0 if unknown", (t, vm) -> vm.fpush(num(t, "loc.acc")));
+
+        r.add("loc-age", "system.loc", "( -- s ) seconds since the fix, -1 if unknown", (t, vm) -> vm.push(inum(t, "loc.age", -1)));
+
+        r.add("loc-place", "system.loc", "( -- s ) the place's name (\"San Jose\"), empty if unknown",
+
+                (t, vm) -> vm.push(t.str(sys(t).text("loc.place"))));
+
+
         // ── system.proc ──
         r.add("proc-top", "system.proc", "( n sortby -- count ) snapshot the top n processes (sort:cpu|sort:mem)", (t, vm) -> {
             int sortBy = vm.pop(), n = vm.pop();

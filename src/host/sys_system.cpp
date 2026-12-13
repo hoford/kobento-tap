@@ -1,4 +1,4 @@
-// System service syscalls: system.dev, .cpu, .mem, .power, .disk, .net, .wifi, .proc.
+// System service syscalls: system.dev, .cpu, .mem, .power, .disk, .net, .wifi, .proc, .loc.
 //
 // The readings come from the host's SystemService (sys_mac.mm on macOS, a fixture in tests,
 // the Android or JVM provider in the Java port). The arithmetic on them is here, shared: CPU %
@@ -180,6 +180,18 @@ void registerSystem(Registry& r) {
     r.add("wifi-rssi", "system.wifi", "( -- dBm ) 0 if unknown", [](Tap& t, Vm& vm) { vm.push(inum(t, "wifi.rssi", 0)); });
     r.add("wifi-ssid", "system.wifi", "( -- s ) empty if unknown", [](Tap& t, Vm& vm) { vm.push(t.str(sys(t).text("wifi.ssid"))); });
     r.add("wifi-on", "system.wifi", "( -- flag )", [](Tap& t, Vm& vm) { vm.push(flag(t, "wifi.on")); });
+
+    // ── system.loc ────────────────────────────────────────────────────
+    // Where the device is, as its platform last knew it (no fix is requested by these words).
+    r.add("loc-ok", "system.loc", "( -- flag ) a position is known", [](Tap& t, Vm& vm) {
+        vm.push(!std::isnan(sys(t).number("loc.lat")) && !std::isnan(sys(t).number("loc.lon")) ? -1 : 0);
+    });
+    r.add("loc-lat", "system.loc", "( F: -- deg ) latitude, 0 if unknown", [](Tap& t, Vm& vm) { vm.fpush(num(t, "loc.lat")); });
+    r.add("loc-lon", "system.loc", "( F: -- deg ) longitude, 0 if unknown", [](Tap& t, Vm& vm) { vm.fpush(num(t, "loc.lon")); });
+    r.add("loc-acc", "system.loc", "( F: -- m ) accuracy radius, 0 if unknown", [](Tap& t, Vm& vm) { vm.fpush(num(t, "loc.acc")); });
+    r.add("loc-age", "system.loc", "( -- s ) seconds since the fix, -1 if unknown", [](Tap& t, Vm& vm) { vm.push(inum(t, "loc.age", -1)); });
+    r.add("loc-place", "system.loc", "( -- s ) the place's name (\"San Jose\"), empty if unknown",
+          [](Tap& t, Vm& vm) { vm.push(t.str(sys(t).text("loc.place"))); });
 
     // ── system.proc ───────────────────────────────────────────────────
     r.add("proc-top", "system.proc", "( n sortby -- count ) snapshot the top n processes (sort:cpu|sort:mem)",

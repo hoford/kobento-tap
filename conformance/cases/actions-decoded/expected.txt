@@ -1,0 +1,15 @@
+log t 1 loaded actions-decoded 1 as conform.thing@1 (112 bytes code, 0 bytes data, 5 syscalls)
+load t ok code=112 fnv=45b29d42 data=0 strings=5
+> action tap://t/go?text=h%C3%A9llo+world%21&a%26b=1%3D2&pct=50%25&bad=%zz%4&plain=x
+> tick
+log t 1 0
+log t 1 héllo world!
+log t 1 0
+log t 1 1=2
+log t 1 0
+log t 1 50%
+log t 1 0
+log t 1 %zz%4
+log t 1 0
+log t 1 x
+stats t callbacks=2 faults=0 throttled=0 logsDropped=0 executed=50 handles=0 heap=0
