@@ -81,6 +81,12 @@ void registerGoogle(Registry& r) {
         Cell xt = vm.pop(), to = vm.pop(), from = vm.pop();
         call(t, vm, xt, "calendar.events", {{"from", std::to_string(from)}, {"to", std::to_string(to)}});
     });
+    r.add("gphotos-album", "google.photos", "( url xt -- ior ) xt: ( j ior -- ) [{id url w h}] a shared album's photos",
+          [](Tap& t, Vm& vm) {
+        Cell xt = vm.pop();
+        std::string url = t.strOf(vm.pop());
+        call(t, vm, xt, "photos.album", {{"url", url}});
+    });
 }
 
 }  // namespace taphost

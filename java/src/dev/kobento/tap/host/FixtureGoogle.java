@@ -13,7 +13,7 @@ public final class FixtureGoogle implements GoogleService {
     @Override
     public boolean provides(String g) {
         JsonValue p = answers.get("provides");
-        if (p == null || !p.isArr()) return g.equals("google.chat") || g.equals("google.calendar");
+        if (p == null || !p.isArr()) return g.equals("google.chat") || g.equals("google.calendar") || g.equals("google.photos");
         for (JsonValue x : p.a) if (x.s.equals(g)) return true;
         return false;
     }

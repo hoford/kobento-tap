@@ -3,6 +3,8 @@ package dev.kobento.tap.tools;
 import dev.kobento.tap.Bytes;
 import dev.kobento.tap.desktop.TapRun;
 import dev.kobento.tap.host.FixtureGoogle;
+import dev.kobento.tap.host.FixtureKeyed;
+import dev.kobento.tap.host.FixtureMedia;
 import dev.kobento.tap.host.FixtureSystem;
 import dev.kobento.tap.host.HostOptions;
 import dev.kobento.tap.host.MemoryStorage;
@@ -101,6 +103,12 @@ public final class Tapc {
             Services services = TapRun.desktopServices();
             services.google = new FixtureGoogle();
             services.system = new FixtureSystem();
+            services.media = new FixtureMedia();
+            for (String fam : new String[] {"notify", "audio", "sensor", "speech", "xr"}) {
+                FixtureKeyed k = new FixtureKeyed();
+                k.family = fam;
+                services.keyed.put(fam, k);
+            }
             if (services.storage == null) services.storage = new MemoryStorage();
             TapHost host = new TapHost(changes -> { }, new HostOptions(), services);
             try {

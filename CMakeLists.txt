@@ -38,6 +38,8 @@ add_library(tapcore STATIC
     src/host/sys_storage.cpp
     src/host/sys_compute.cpp
     src/host/sys_google.cpp
+    src/host/sys_keyed.cpp
+    src/host/sys_media.cpp
     src/host/sys_system.cpp
 )
 if(APPLE)

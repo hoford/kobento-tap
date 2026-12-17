@@ -1,0 +1,11 @@
+{
+ "tap": "sensor-unknown",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "sensor.env": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

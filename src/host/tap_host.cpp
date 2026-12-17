@@ -179,9 +179,10 @@ std::string canonicalGroup(const std::string& g) {
 static bool knownGroup(const std::string& g) {
     static const char* groups[] = {
         "core", "str", "web.http", "web.json", "storage.kv", "storage.doc", "storage.file",
-        "compute.vec", "compute.fft", "google.account", "google.chat", "google.calendar",
+        "compute.vec", "compute.fft", "google.account", "google.chat", "google.calendar", "google.photos",
         "system.dev", "system.cpu", "system.mem", "system.power", "system.disk", "system.net",
-        "system.wifi", "system.proc", "system.loc"};
+        "system.wifi", "system.proc", "system.loc", "media.session", "notify.feed", "audio.volume", "sensor.env",
+        "speech.say", "speech.listen", "xr.head", "xr.hand", "xr.room"};
     for (auto* x : groups) if (g == x) return true;
     return false;
 }
@@ -195,6 +196,9 @@ bool TapHost::provides(const std::string& g) const {
     if (s == "compute") return services_.compute != nullptr;
     if (s == "google") return services_.google && (g == "google.account" || services_.google->provides(g));
     if (s == "system") return services_.system && services_.system->provides(g);
+    if (s == "media") return services_.media && services_.media->provides(g);
+    auto k = services_.keyed.find(s);
+    if (k != services_.keyed.end()) return k->second && k->second->provides(g);
     return false;
 }
 
@@ -469,6 +473,8 @@ Registry& defaultRegistry() {
         registerCompute(x);
         registerGoogle(x);
         registerSystem(x);
+        registerMedia(x);
+        registerKeyed(x);
         return x;
     }();
     return r;

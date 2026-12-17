@@ -1,0 +1,2 @@
+load error t: needs service "speech" (speech.listen), which this host does not provide
+> tick

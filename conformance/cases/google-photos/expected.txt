@@ -1,0 +1,9 @@
+log t 1 loaded google-photos 1 as conform.thing@1 (100 bytes code, 0 bytes data, 9 syscalls)
+log t 1 0
+load t ok code=100 fnv=267896eb data=0 strings=3
+> tick
+log t 1 0
+log t 1 2
+log t 1 https://lh3.example/pw/b
+log t 1 4000
+stats t callbacks=2 faults=0 throttled=0 logsDropped=0 executed=40 handles=0 heap=0

@@ -1,0 +1,31 @@
+log t 1 loaded media-session 1 as conform.thing@1 (217 bytes code, 0 bytes data, 14 syscalls)
+log t 1 2
+log t 1 Music
+log t 1 Blue in Green
+log t 1 Miles Davis
+log t 1 Kind of Blue
+log t 1 https://example.com/kob.jpg
+log t 1 61.5
+log t 1 337
+load t ok code=217 fnv=ca3cc13e data=0 strings=4
+> action tap://t/go
+> tick
+log t 1 0
+log t 1 1
+log t 1 Blue in Green
+log t 1 61.5
+log t 1 0
+log t 1 1
+log t 1 Blue in Green #1
+log t 1 0
+log t 1 0
+log t 1 1
+log t 1 Blue in Green #1
+log t 1 42.25
+log t 1 0
+log t 1 1
+log t 1 Blue in Green #1
+log t 1 0
+log t 1 -11
+log t 1 -11
+stats t callbacks=2 faults=0 throttled=0 logsDropped=0 executed=134 handles=0 heap=0

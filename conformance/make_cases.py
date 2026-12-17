@@ -495,6 +495,8 @@ GOOGLE_FX = {"google": {
     "chat.messages": {"json": [{"id": "m1", "text": "hello", "sender": "Grace Hopper", "mine": False, "time": 1767225600}]},
     "chat.send": {"json": {"id": "m2", "time": 1767225660}},
     "calendar.events": {"json": [{"id": "e1", "title": "Standup", "start": 1767258000, "end": 1767258900, "where": "Room 1"}]},
+    "photos.album": {"json": [{"id": "p1", "url": "https://lh3.example/pw/a", "w": 4000, "h": 3000},
+                              {"id": "p2", "url": "https://lh3.example/pw/b", "w": 3000, "h": 4000}]},
 }}
 
 case("google", """
@@ -510,6 +512,11 @@ case("google", """
   epoch dup 86400 + ['] events gcal-events .n ;
 """, caps={"google.chat": {}, "google.calendar": {}, "web.json": {}}, fixtures=GOOGLE_FX,
      limits={"googleInflight": 8}, script="tick\n")
+
+case("google-photos", """
+: photos ( j ior -- ) .n dup j-len .n  dup 1 j-at throw s" url" j@ throw j>s throw .s  1 j-at throw s" h" j@ throw j>n throw .n ;
+: main  s" https://photos.app.goo.gl/x" ['] photos gphotos-album .n ;
+""", caps={"google.photos": {}, "web.json": {}}, fixtures=GOOGLE_FX, script="tick\n")
 
 case("google-limits", """
 : done ( j ior -- ) .n drop ;
@@ -574,6 +581,80 @@ case("system-loc", """
 case("system-loc-unknown", """
 : main loc-ok .n loc-lat .f loc-lon .f loc-acc .f loc-age .n loc-place s-len .n ;
 """, caps={"system.loc": {}}, fixtures={"system": {}})
+
+# ── media.session ─────────────────────────────────────────────────────
+
+MEDIA = {"media": {
+    "text": {"media.app": "Music", "media.title": "Blue in Green", "media.artist": "Miles Davis",
+             "media.album": "Kind of Blue", "media.art": "https://example.com/kob.jpg"},
+    "number": {"media.state": 2, "media.pos": 61.5, "media.dur": 337}}}
+
+case("media-session", """
+: show ( -- ) med-state .n med-title .s med-pos .f ;
+: main
+  med-state .n med-app .s med-title .s med-artist .s med-album .s med-art .s med-pos .f med-dur .f ;
+: go ( -- )   s" toggle" med-cmd .n show  s" next" med-cmd .n show  42.25e med-seek .n show
+  -3e med-seek .n show  s" seek" med-cmd .n  s" bogus" med-cmd .n ;
+: main  main ['] go act:go on-action ;
+""", caps={"media.session": {}}, fixtures=MEDIA, script="action tap://t/go\ntick\n")
+
+# Nothing playing: zeros and empty strings, and a control is E_NOTFOUND.
+case("media-none", """
+: main med-state .n med-title s-len .n med-pos .f med-dur .f s" play" med-cmd .n 5e med-seek .n ;
+""", caps={"media.session": {}}, fixtures={"media": {}})
+
+# A host without the service: the Tap does not load.
+case("media-missing", """
+: main med-state .n ;
+""", caps={"media.session": {}}, fixtures={"services": ["web", "storage", "compute"]})
+
+# ── Keyed families: notify, audio, sensor, speech, xr ────────────────
+
+case("notify-feed", """
+: row ( i -- ) dup notif-app .s dup notif-title .s dup notif-text .s notif-time .n ;
+: main notif-count dup .n 0 do i row loop
+  1 notif-dismiss .n 0 notif-open .n 5 notif-title s-len .n ;
+""", caps={"notify.feed": {}}, fixtures={"notify": {
+    "number": {"notif.count": 2, "notif.0.time": 1767225600, "notif.1.time": 1767225660},
+    "text": {"notif.0.app": "Chat", "notif.0.title": "Ada", "notif.0.text": "Lunch?",
+             "notif.1.app": "Calendar", "notif.1.title": "Standup", "notif.1.text": "in 5 min"},
+    "fail": ["open"]}})
+
+case("audio-volume", """
+: main vol .n vol-muted .n 140 vol-set .n vol .n -5 vol-set .n vol .n
+  -1 vol-mute .n vol-muted .n 0 vol-mute .n vol-muted .n ;
+""", caps={"audio.volume": {}}, fixtures={"audio": {"number": {"vol.pct": 40, "vol.muted": 0}}})
+
+case("audio-unknown", """
+: main vol .n vol-muted .n ;
+""", caps={"audio.volume": {}}, fixtures={"audio": {}})
+
+case("sensor-env", """
+: main light .f worn .n ;
+""", caps={"sensor.env": {}}, fixtures={"sensor": {"number": {"light": 312.5, "worn": 1}}})
+
+case("sensor-unknown", """
+: main light .f worn .n ;
+""", caps={"sensor.env": {}}, fixtures={"sensor": {}})
+
+case("speech", """
+: main s" Hello there" say .n hush .n heard-state .n listen .n heard .s heard-state .n ;
+""", caps={"speech.say": {}, "speech.listen": {}}, fixtures={"speech": {
+    "number": {"listen.state": 2}, "text": {"listen.text": "buy milk"}}})
+
+# A host may give one group of a family and not the other.
+case("speech-say-only", """
+: main heard-state .n ;
+""", caps={"speech.listen": {}}, fixtures={"speech": {"provides": ["speech.say"]}})
+
+case("xr", """
+: main head-yaw .f head-pitch .f head-roll .f
+  0 hand-seen .n 1 hand-seen .n 1 hand-pinch .f 1 hand-pos .f .f .f 0 hand-pinch .f
+  room-floor .f room-planes .n ;
+""", caps={"xr.head": {}, "xr.hand": {}, "xr.room": {}}, fixtures={"xr": {"number": {
+    "head.yaw": 12.5, "head.pitch": -30, "head.roll": 2.25, "hand.l.seen": 0, "hand.r.seen": 1,
+    "hand.r.pinch": 0.75, "hand.r.x": 0.1, "hand.r.y": -0.2, "hand.r.z": 0.4,
+    "room.floor": 1.62, "room.planes": 3}}})
 
 def write():
     if os.path.isdir(CASES):

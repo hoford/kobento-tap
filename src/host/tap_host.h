@@ -279,7 +279,9 @@ void registerJson(Registry& r);      // web.json
 void registerHttp(Registry& r);      // web.http
 void registerStorage(Registry& r);   // storage.kv, storage.doc, storage.file
 void registerCompute(Registry& r);   // compute.vec, compute.fft
-void registerGoogle(Registry& r);    // google.account, google.chat, google.calendar
+void registerGoogle(Registry& r);    // google.account, google.chat, google.calendar, google.photos
+void registerKeyed(Registry& r);     // notify, audio, sensor, speech, xr (services.h)
+void registerMedia(Registry& r);     // media.session
 void registerSystem(Registry& r);    // system.dev, .cpu, .mem, .power, .disk, .net, .wifi, .proc
 Registry& defaultRegistry();
 

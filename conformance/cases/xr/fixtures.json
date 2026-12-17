@@ -1,0 +1,17 @@
+{
+ "xr": {
+  "number": {
+   "head.yaw": 12.5,
+   "head.pitch": -30,
+   "head.roll": 2.25,
+   "hand.l.seen": 0,
+   "hand.r.seen": 1,
+   "hand.r.pinch": 0.75,
+   "hand.r.x": 0.1,
+   "hand.r.y": -0.2,
+   "hand.r.z": 0.4,
+   "room.floor": 1.62,
+   "room.planes": 3
+  }
+ }
+}

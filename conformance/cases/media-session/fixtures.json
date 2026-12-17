@@ -1,0 +1,16 @@
+{
+ "media": {
+  "text": {
+   "media.app": "Music",
+   "media.title": "Blue in Green",
+   "media.artist": "Miles Davis",
+   "media.album": "Kind of Blue",
+   "media.art": "https://example.com/kob.jpg"
+  },
+  "number": {
+   "media.state": 2,
+   "media.pos": 61.5,
+   "media.dur": 337
+  }
+ }
+}

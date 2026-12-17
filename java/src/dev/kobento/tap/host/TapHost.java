@@ -104,6 +104,9 @@ public final class TapHost {
         if (s.equals("compute")) return services.compute != null;
         if (s.equals("google")) return services.google != null && (g.equals("google.account") || services.google.provides(g));
         if (s.equals("system")) return services.system != null && services.system.provides(g);
+        if (s.equals("media")) return services.media != null && services.media.provides(g);
+        KeyedService k = services.keyed.get(s);
+        if (k != null) return k.provides(g);
         return false;
     }
 

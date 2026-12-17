@@ -187,6 +187,12 @@ int main(int argc, char** argv) {
         // the desktop lacks (google.calendar, system.loc) be checked here too.
         host.services().google = std::make_shared<FixtureGoogle>();
         host.services().system = std::make_shared<FixtureSystem>();
+        host.services().media = std::make_shared<FixtureMedia>();
+        for (const char* fam : {"notify", "audio", "sensor", "speech", "xr"}) {
+            auto k = std::make_shared<FixtureKeyed>();
+            k->family = fam;
+            host.services().keyed[fam] = k;
+        }
         if (!host.services().storage) host.services().storage = std::make_shared<MemoryStorage>();
         Tap* t = loadOne(host, argv[2], argv[3]);
         if (!t) return 1;

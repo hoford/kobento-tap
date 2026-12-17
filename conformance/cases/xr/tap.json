@@ -1,0 +1,13 @@
+{
+ "tap": "xr",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "xr.head": {},
+  "xr.hand": {},
+  "xr.room": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

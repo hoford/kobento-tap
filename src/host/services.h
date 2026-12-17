@@ -138,6 +138,7 @@ struct BuiltinCompute : ComputeService {
 //   chat.messages {"space","n"}              → [{"id","text","sender","mine","time"}]
 //   chat.send     {"space","text"}           → {"id","time"}
 //   calendar.events {"from","to"} (epoch s)  → [{"id","title","start","end","where"}]
+//   photos.album  {"url"} (a shared album)   → [{"id","url","w","h"}] (url: the picture, without a size)
 // `account()` is the signed-in account ("" when nobody is signed in).
 
 struct GoogleResult {
@@ -182,6 +183,46 @@ struct SystemService {
     virtual double wallSec() = 0;   // for CPU% of processes
 };
 
+// ── Media ──
+// What is playing on the device, in whichever app plays it (on Android: the active media
+// session), and its transport controls. Group: "media.session".
+struct MediaService {
+    virtual ~MediaService() = default;
+    virtual bool provides(const std::string& group) = 0;
+    // Text: media.app media.title media.artist media.album media.art (a URL the host's image
+    // loader reads, or empty). Empty if nothing is playing.
+    virtual std::string text(const std::string& key) = 0;
+    // Numbers: media.state (0 none, 1 paused, 2 playing, 3 buffering), media.pos and media.dur
+    // (seconds; pos as of now, carried forward while playing). NaN if unknown.
+    virtual double number(const std::string& key) = 0;
+    // play pause toggle next prev seek (arg: seconds). 0, or E_NOTFOUND if nothing to control.
+    virtual int control(const std::string& cmd, double arg) = 0;
+};
+
+// ── Keyed services ──
+// The smaller device families share one shape: readings by key, and commands. A host provides a
+// family with one of these (Services::keyed[family]); its syscalls (sys_keyed.cpp) name the keys.
+//   notify  notify.feed    notif.count; notif.<i>.app .title .text (text) .time (epoch s)
+//                          dismiss(n = i), open(n = i)
+//   audio   audio.volume   vol.pct (0..100), vol.muted (0|1); set(n), mute(n = 0|1)
+//   sensor  sensor.env     light (lux), worn (1 on the head, 0 off)
+//   speech  speech.say     say(s), stop
+//           speech.listen  listen.state (0 idle, 1 listening, 2 heard, 3 failed), listen.text
+//                          (text); listen
+//   xr      xr.head        head.yaw .pitch .roll (degrees)
+//           xr.hand        hand.<l|r>.seen (0|1), .pinch (0..1), .x .y .z (meters from the head:
+//                          x right, y up, z ahead, level)
+//           xr.room        room.floor (the head's height above the floor, m), room.planes
+// NaN or empty: unknown.
+struct KeyedService {
+    virtual ~KeyedService() = default;
+    virtual bool provides(const std::string& group) = 0;
+    virtual std::string text(const std::string& key) = 0;
+    virtual double number(const std::string& key) = 0;
+    // 0, or an error (E_NOTFOUND: nothing to act on; E_RANGE: an unknown command).
+    virtual int control(const std::string& cmd, const std::string& s, double n) = 0;
+};
+
 // The services a host offers. A null pointer: not provided.
 struct Services {
     std::shared_ptr<Clock> clock;
@@ -190,6 +231,8 @@ struct Services {
     std::shared_ptr<ComputeService> compute;
     std::shared_ptr<GoogleService> google;
     std::shared_ptr<SystemService> system;
+    std::shared_ptr<MediaService> media;
+    std::map<std::string, std::shared_ptr<KeyedService>> keyed;   // family → provider
     uint32_t seed = 0;   // 0: seeded from the clock
 };
 

@@ -1,0 +1,16 @@
+log t 1 loaded notify-feed 1 as conform.thing@1 (122 bytes code, 0 bytes data, 11 syscalls)
+log t 1 2
+log t 1 Chat
+log t 1 Ada
+log t 1 Lunch?
+log t 1 1767225600
+log t 1 Calendar
+log t 1 Standup
+log t 1 in 5 min
+log t 1 1767225660
+log t 1 0
+log t 1 -4
+log t 1 0
+load t ok code=122 fnv=2ce93ad7 data=0 strings=0
+> tick
+stats t callbacks=1 faults=0 throttled=0 logsDropped=0 executed=76 handles=0 heap=0

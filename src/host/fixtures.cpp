@@ -1,4 +1,5 @@
 #include "host/fixtures.h"
+#include "vm/tapforth.h"
 
 #include <cmath>
 
@@ -20,7 +21,7 @@ void FixtureWeb::request(const HttpReq& req, std::function<void(HttpResp)> done)
 
 bool FixtureGoogle::provides(const std::string& g) {
     const tj::Value* p = answers.get("provides");
-    if (!p || !p->isArr()) return g == "google.chat" || g == "google.calendar";
+    if (!p || !p->isArr()) return g == "google.chat" || g == "google.calendar" || g == "google.photos";
     for (auto& x : p->a) if (x.s == g) return true;
     return false;
 }
@@ -112,6 +113,76 @@ double FixtureSystem::wallSec() {
     return s ? s->n : 0;
 }
 
+bool FixtureMedia::provides(const std::string& g) {
+    const tj::Value* p = spec.get("provides");
+    if (!p || !p->isArr()) return g.rfind("media.", 0) == 0;
+    for (auto& x : p->a) if (x.s == g) return true;
+    return false;
+}
+
+std::string FixtureMedia::text(const std::string& k) {
+    const tj::Value* t = spec.get("text");
+    std::string v = t ? t->str(k) : "";
+    if (k == "media.title" && track != 0 && !v.empty()) v += " #" + std::to_string(track);
+    return v;
+}
+
+double FixtureMedia::number(const std::string& k) {
+    if (k == "media.state" && !std::isnan(state)) return state;
+    if (k == "media.pos" && !std::isnan(pos)) return pos;
+    const tj::Value* n = spec.get("number");
+    const tj::Value* v = n ? n->get(k) : nullptr;
+    return v && v->isNum() ? v->n : NAN;
+}
+
+int FixtureMedia::control(const std::string& cmd, double arg) {
+    double st = number("media.state");
+    if (std::isnan(st) || st == 0) return tapforth::E_NOTFOUND;
+    log.push_back(cmd);
+    if (cmd == "play") state = 2;
+    else if (cmd == "pause") state = 1;
+    else if (cmd == "toggle") state = st == 2 ? 1 : 2;
+    else if (cmd == "seek") pos = arg;
+    else if (cmd == "next") { track++; pos = 0; }
+    else if (cmd == "prev") { track--; pos = 0; }
+    else return tapforth::E_RANGE;
+    return 0;
+}
+
+bool FixtureKeyed::provides(const std::string& g) {
+    const tj::Value* p = spec.get("provides");
+    if (!p || !p->isArr()) return g.rfind(family + ".", 0) == 0;
+    for (auto& x : p->a) if (x.s == g) return true;
+    return false;
+}
+
+std::string FixtureKeyed::text(const std::string& k) {
+    auto it = texts.find(k);
+    if (it != texts.end()) return it->second;
+    const tj::Value* t = spec.get("text");
+    return t ? t->str(k) : "";
+}
+
+double FixtureKeyed::number(const std::string& k) {
+    auto it = numbers.find(k);
+    if (it != numbers.end()) return it->second;
+    const tj::Value* n = spec.get("number");
+    const tj::Value* v = n ? n->get(k) : nullptr;
+    return v && v->isNum() ? v->n : NAN;
+}
+
+int FixtureKeyed::control(const std::string& cmd, const std::string& s, double n) {
+    if (const tj::Value* f = spec.get("fail")) {
+        if (f->isArr()) for (auto& x : f->a) if (x.s == cmd) return tapforth::E_NOTFOUND;
+    }
+    log.push_back(cmd);
+    texts["last"] = cmd + "|" + s;
+    numbers["last.n"] = n;
+    if (cmd == "set") numbers["vol.pct"] = n;
+    if (cmd == "mute") numbers["vol.muted"] = n;
+    return 0;
+}
+
 Services fixtureServices(const tj::Value& fx, std::shared_ptr<ManualClock>& clock) {
     Services s;
     clock = std::make_shared<ManualClock>();
@@ -143,6 +214,18 @@ Services fixtureServices(const tj::Value& fx, std::shared_ptr<ManualClock>& cloc
         auto y = std::make_shared<FixtureSystem>();
         if (const tj::Value* h = fx.get("system")) y->spec = *h;
         s.system = y;
+    }
+    for (const char* fam : {"notify", "audio", "sensor", "speech", "xr"}) {
+        if (!want(fam)) continue;
+        auto k = std::make_shared<FixtureKeyed>();
+        k->family = fam;
+        if (const tj::Value* h = fx.get(fam)) k->spec = *h;
+        s.keyed[fam] = k;
+    }
+    if (want("media")) {
+        auto m = std::make_shared<FixtureMedia>();
+        if (const tj::Value* h = fx.get("media")) m->spec = *h;
+        s.media = m;
     }
     return s;
 }

@@ -1,0 +1,11 @@
+{
+ "tap": "speech-say-only",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "speech.listen": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

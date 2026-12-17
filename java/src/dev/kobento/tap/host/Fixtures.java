@@ -49,6 +49,20 @@ public final class Fixtures {
             if (h != null) y.spec = h;
             s.system = y;
         }
+        for (String fam : new String[] {"notify", "audio", "sensor", "speech", "xr"}) {
+            if (!want(fx, fam)) continue;
+            FixtureKeyed k = new FixtureKeyed();
+            k.family = fam;
+            JsonValue h = fx.get(fam);
+            if (h != null) k.spec = h;
+            s.keyed.put(fam, k);
+        }
+        if (want(fx, "media")) {
+            FixtureMedia m = new FixtureMedia();
+            JsonValue h = fx.get("media");
+            if (h != null) m.spec = h;
+            s.media = m;
+        }
         return s;
     }
 

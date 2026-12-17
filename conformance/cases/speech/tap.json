@@ -1,0 +1,12 @@
+{
+ "tap": "speech",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "speech.say": {},
+  "speech.listen": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

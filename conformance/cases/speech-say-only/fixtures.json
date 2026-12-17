@@ -1,0 +1,7 @@
+{
+ "speech": {
+  "provides": [
+   "speech.say"
+  ]
+ }
+}

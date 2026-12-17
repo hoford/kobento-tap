@@ -44,6 +44,35 @@ struct FixtureSystem : SystemService {
     double wallSec() override;
 };
 
+// What is playing: {"text": {"media.title": ...}, "number": {"media.state": 2, ...},
+// "provides": [...]}. control() is logged to the fixture's own list, and changes state as a
+// player would: play 2, pause 1, toggle flips them, seek sets media.pos; next and prev count.
+struct FixtureMedia : MediaService {
+    tj::Value spec;
+    std::vector<std::string> log;
+    double state = NAN, pos = NAN;
+    int track = 0;
+    bool provides(const std::string& group) override;
+    std::string text(const std::string& key) override;
+    double number(const std::string& key) override;
+    int control(const std::string& cmd, double arg) override;
+};
+
+// A keyed family: {"text": {...}, "number": {...}, "fail": ["cmd", ...], "provides": [...]}.
+// control() is logged; "set" sets the first number key ending ".pct", "mute" the ".muted" one;
+// every command also leaves "last" (text: "cmd|s") and "last.n". Failing commands: E_NOTFOUND.
+struct FixtureKeyed : KeyedService {
+    std::string family;
+    tj::Value spec;
+    std::map<std::string, double> numbers;
+    std::map<std::string, std::string> texts;
+    std::vector<std::string> log;
+    bool provides(const std::string& group) override;
+    std::string text(const std::string& key) override;
+    double number(const std::string& key) override;
+    int control(const std::string& cmd, const std::string& s, double n) override;
+};
+
 // Services from a fixtures.json value (an empty value: every service, no canned data).
 Services fixtureServices(const tj::Value& fixtures, std::shared_ptr<ManualClock>& clock);
 

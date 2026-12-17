@@ -1,0 +1,10 @@
+log t 1 loaded media-none 1 as conform.thing@1 (77 bytes code, 0 bytes data, 10 syscalls)
+log t 1 0
+log t 1 0
+log t 1 0
+log t 1 0
+log t 1 -4
+log t 1 -4
+load t ok code=77 fnv=0c1d38f5 data=0 strings=1
+> tick
+stats t callbacks=1 faults=0 throttled=0 logsDropped=0 executed=28 handles=0 heap=0

@@ -23,7 +23,9 @@ public final class Registry {
             SysStorage.registerStorage(x); // storage.kv, storage.doc, storage.file
             SysCompute.registerCompute(x); // compute.vec, compute.fft
             SysGoogle.registerGoogle(x);   // google.account, google.chat, google.calendar
-            SysSystem.registerSystem(x);   // system.dev, .cpu, .mem, .power, .disk, .net, .wifi, .proc
+            SysSystem.registerSystem(x);
+            SysMedia.registerMedia(x);     // media.session
+            SysKeyed.registerKeyed(x);     // notify, audio, sensor, speech, xr   // system.dev, .cpu, .mem, .power, .disk, .net, .wifi, .proc
             defaultRegistry = x;
         }
         return defaultRegistry;

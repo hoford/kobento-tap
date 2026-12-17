@@ -10,7 +10,8 @@ import java.util.Map;
 import java.util.TreeMap;
 
 // Google service syscalls (src/host/sys_google.cpp): "google.account" (who is signed in),
-// "google.chat" (spaces, messages, sending) and "google.calendar" (events). The host's
+// "google.chat" (spaces, messages, sending), "google.calendar" (events) and "google.photos"
+// (a shared album's photos). The host's
 // GoogleService does the signing in and the API calls (on Android, Google Identity Services
 // and the Chat and Calendar REST APIs); results come back as JSON, so a Tap using them also
 // declares "web.json".
@@ -89,6 +90,11 @@ public final class SysGoogle {
         r.add("gcal-events", "google.calendar", "( from to xt -- ior ) xt: ( j ior -- ) [{id title start end where}]", (t, vm) -> {
             int xt = vm.pop(), to = vm.pop(), from = vm.pop();
             call(t, vm, xt, "calendar.events", args("from", Integer.toString(from), "to", Integer.toString(to)));
+        });
+        r.add("gphotos-album", "google.photos", "( url xt -- ior ) xt: ( j ior -- ) [{id url w h}] a shared album's photos", (t, vm) -> {
+            int xt = vm.pop();
+            String url = t.strOf(vm.pop());
+            call(t, vm, xt, "photos.album", args("url", url));
         });
     }
 }

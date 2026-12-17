@@ -1,0 +1,12 @@
+{
+ "tap": "google-photos",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "google.photos": {},
+  "web.json": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "tap": "audio-unknown",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "audio.volume": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

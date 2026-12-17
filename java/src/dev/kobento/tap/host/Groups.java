@@ -30,9 +30,10 @@ public final class Groups {
 
     private static final String[] GROUPS = {
         "core", "str", "web.http", "web.json", "storage.kv", "storage.doc", "storage.file",
-        "compute.vec", "compute.fft", "google.account", "google.chat", "google.calendar",
+        "compute.vec", "compute.fft", "google.account", "google.chat", "google.calendar", "google.photos",
         "system.dev", "system.cpu", "system.mem", "system.power", "system.disk", "system.net",
-        "system.wifi", "system.proc", "system.loc"};
+        "system.wifi", "system.proc", "system.loc", "media.session", "notify.feed", "audio.volume", "sensor.env",
+        "speech.say", "speech.listen", "xr.head", "xr.hand", "xr.room"};
 
     public static boolean knownGroup(String g) {
         for (String x : GROUPS) if (g.equals(x)) return true;

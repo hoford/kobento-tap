@@ -1,0 +1,20 @@
+{
+ "notify": {
+  "number": {
+   "notif.count": 2,
+   "notif.0.time": 1767225600,
+   "notif.1.time": 1767225660
+  },
+  "text": {
+   "notif.0.app": "Chat",
+   "notif.0.title": "Ada",
+   "notif.0.text": "Lunch?",
+   "notif.1.app": "Calendar",
+   "notif.1.title": "Standup",
+   "notif.1.text": "in 5 min"
+  },
+  "fail": [
+   "open"
+  ]
+ }
+}

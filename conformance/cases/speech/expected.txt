@@ -1,0 +1,10 @@
+log t 1 loaded speech 1 as conform.thing@1 (69 bytes code, 0 bytes data, 8 syscalls)
+log t 1 0
+log t 1 0
+log t 1 2
+log t 1 0
+log t 1 buy milk
+log t 1 2
+load t ok code=69 fnv=a58f597f data=0 strings=1
+> tick
+stats t callbacks=1 faults=0 throttled=0 logsDropped=0 executed=27 handles=0 heap=0

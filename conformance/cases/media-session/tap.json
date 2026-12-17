@@ -1,0 +1,11 @@
+{
+ "tap": "media-session",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "media.session": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}

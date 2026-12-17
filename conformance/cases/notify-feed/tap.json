@@ -1,0 +1,11 @@
+{
+ "tap": "notify-feed",
+ "version": "1",
+ "implements": "conform.thing@1",
+ "caps": {
+  "notify.feed": {}
+ },
+ "limits": {
+  "logPerSec": 10000
+ }
+}
